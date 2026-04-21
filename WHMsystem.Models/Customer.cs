@@ -1,4 +1,4 @@
-﻿namespace WHMsystemModels
+﻿namespace WHMsystem.Models
 {
     public class Customer
     {

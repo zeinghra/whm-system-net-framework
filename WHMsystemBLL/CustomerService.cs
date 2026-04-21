@@ -1,8 +1,7 @@
 ﻿using System.Collections.Generic;
-using System.Linq.Expressions;
-using WHMsystemDAL;
-using WHMsystemModels;
+using WHMsystem.Models;
 
+using WHMsystemDAL;
 namespace WHMsystemBLL
 {
     public class CustomerService
@@ -21,7 +20,7 @@ namespace WHMsystemBLL
         {
             return _customersRepo.DeleteCustomer(id);
         }
-        
+
         public bool UpdateCustomer(Customer customer)
         {
             return _customersRepo.UpdateCustomer(customer);
