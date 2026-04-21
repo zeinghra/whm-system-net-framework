@@ -1,8 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
-using System.Linq.Expressions;
-using System.Threading;
 using WHMsystemModels;
 
 namespace WHMsystemDAL
@@ -51,20 +49,20 @@ namespace WHMsystemDAL
                              Values(@FirstName,@LastName,@Email,@Phone,@Address);
                               Select SCOPE_IDENTITY();";
 
-            SqlCommand cmd = new SqlCommand(query,conn);
-            cmd.Parameters.AddWithValue("@FirstName",customer.FirstName);
+            SqlCommand cmd = new SqlCommand(query, conn);
+            cmd.Parameters.AddWithValue("@FirstName", customer.FirstName);
             cmd.Parameters.AddWithValue("@LastName", customer.LastName);
             cmd.Parameters.AddWithValue("@Phone", customer.Phone);
-            if (customer.Email !="")
+            if (!string.IsNullOrWhiteSpace(customer.Email))
                 cmd.Parameters.AddWithValue("@Email", customer.Email);
             else
                 cmd.Parameters.AddWithValue("@Email", DBNull.Value);
-            
-            if(customer.Address != "")
+
+            if (!string.IsNullOrWhiteSpace(customer.Address))
                 cmd.Parameters.AddWithValue("@Address", customer.Address);
             else
                 cmd.Parameters.AddWithValue("@Address", DBNull.Value);
-            
+
             try
             {
                 conn.Open();
@@ -86,10 +84,10 @@ namespace WHMsystemDAL
                 conn.Close();
             }
 
-            return customer.CustomerId!=-1;
-            }
+            return customer.CustomerId != -1;
+        }
 
-        public bool DeleteCustomer(int  CustomerId)
+        public bool DeleteCustomer(int CustomerId)
         {
             int rowsAffected = 0;
 
@@ -134,16 +132,16 @@ namespace WHMsystemDAL
                              WHERE customer_id=@CustomerId;";
 
             SqlCommand cmd = new SqlCommand(query, conn);
-            cmd.Parameters.AddWithValue("@CustomerId",customer.CustomerId);
+            cmd.Parameters.AddWithValue("@CustomerId", customer.CustomerId);
             cmd.Parameters.AddWithValue("@FirstName", customer.FirstName);
             cmd.Parameters.AddWithValue("@LastName", customer.LastName);
             cmd.Parameters.AddWithValue("@Phone", customer.Phone);
-            if (customer.Email != "")
+            if (!string.IsNullOrWhiteSpace(customer.Email))
                 cmd.Parameters.AddWithValue("@Email", customer.Email);
             else
                 cmd.Parameters.AddWithValue("@Email", DBNull.Value);
 
-            if (customer.Address != "")
+            if (!string.IsNullOrWhiteSpace(customer.Address))
                 cmd.Parameters.AddWithValue("@Address", customer.Address);
             else
                 cmd.Parameters.AddWithValue("@Address", DBNull.Value);
@@ -168,9 +166,9 @@ namespace WHMsystemDAL
             List<Customer> list = new List<Customer>();
 
             SqlConnection conn = ConnectionFactory.GetConnection();
-            
+
             string query = "select * from Customers";
-            
+
             SqlCommand cmd = new SqlCommand(query, conn);
 
             try
@@ -180,28 +178,27 @@ namespace WHMsystemDAL
 
                 while (reader.Read())
                 {
-                    Customer cusomer = new Customer
+                    Customer customer = new Customer
                     {
                         CustomerId = (int)reader["customer_id"],
                         FirstName = (string)reader["first_name"],
                         LastName = (string)reader["last_name"],
-                        Email = (string)reader["email"],
-                        Address = (string)reader["address"],
+                        Email = reader["email"] == DBNull.Value ? string.Empty : (string)reader["email"],
+                        Phone = (string)reader["phone"],
+                        Address = reader["address"] == DBNull.Value ? string.Empty : (string)reader["address"]
                     };
-                    list.Add(cusomer);
+                    list.Add(customer);
                 }
             }
 
             catch (Exception ex)
-            { 
+            {
 
             }
-
             finally { conn.Close(); }
-
             return list;
-
         }
     }
+
 }
 
