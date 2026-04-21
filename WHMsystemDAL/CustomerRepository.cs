@@ -48,7 +48,7 @@ namespace WHMsystemDAL
             SqlConnection conn = ConnectionFactory.GetConnection();
 
             string query = @"INSERT INTO Customers(first_name,last_name,email,phone,address)
-                             Values(@FirstName,@LastName,@Email,@Phone,@Address;
+                             Values(@FirstName,@LastName,@Email,@Phone,@Address);
                               Select SCOPE_IDENTITY();";
 
             SqlCommand cmd = new SqlCommand(query,conn);
