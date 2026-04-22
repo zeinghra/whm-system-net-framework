@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using WHMsystem.Models;
-
 using WHMsystemDAL;
+
 namespace WHMsystemBLL
 {
     public class CustomerService

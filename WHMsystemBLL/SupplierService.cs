@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 using WHMsystemDAL;
-using WHMsystemModels;
+using WHMsystem.Models;
 
 namespace WHMsystemBLL
 {

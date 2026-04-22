@@ -43,11 +43,11 @@
   <ItemGroup>
     <Compile Include="Customer.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-<<<<<<< HEAD
+
     <Compile Include="Supplier.cs" />
-=======
+
     <Compile Include="Section.cs" />
->>>>>>> 1b4fb9dd0f409315dbb1a670990632539e98b204
+
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

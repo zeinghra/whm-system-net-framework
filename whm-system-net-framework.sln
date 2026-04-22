@@ -9,8 +9,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WHMsystemDAL", "WHMsystemDA
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WHMsystem.Models", "WHMsystem.Models\WHMsystem.Models.csproj", "{FDED20F5-A969-404D-82B8-AC92F76FBE1E}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestLayer", "TestLayer\TestLayer.csproj", "{8EBE0D23-9EB9-450D-8171-C538BF94B93E}"
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -29,10 +27,6 @@ Global
 		{FDED20F5-A969-404D-82B8-AC92F76FBE1E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{FDED20F5-A969-404D-82B8-AC92F76FBE1E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{FDED20F5-A969-404D-82B8-AC92F76FBE1E}.Release|Any CPU.Build.0 = Release|Any CPU
-		{8EBE0D23-9EB9-450D-8171-C538BF94B93E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{8EBE0D23-9EB9-450D-8171-C538BF94B93E}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{8EBE0D23-9EB9-450D-8171-C538BF94B93E}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{8EBE0D23-9EB9-450D-8171-C538BF94B93E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

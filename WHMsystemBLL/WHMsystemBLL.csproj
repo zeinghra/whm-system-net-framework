@@ -43,11 +43,11 @@
   <ItemGroup>
     <Compile Include="CustomerService.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-<<<<<<< HEAD
+
     <Compile Include="SupplierService.cs" />
-=======
+
     <Compile Include="SectionService.cs" />
->>>>>>> 1b4fb9dd0f409315dbb1a670990632539e98b204
+
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\WHMsystem.Models\WHMsystem.Models.csproj">
