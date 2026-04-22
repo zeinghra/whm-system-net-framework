@@ -95,6 +95,7 @@ namespace WHMsystemDAL
         // add new section
         public bool AddNewSection(Section section)
         {
+            
             string query = "INSERT INTO sections (name, location) VALUES (@Name, @Location); SELECT SCOPE_IDENTITY();";
             SqlConnection connection = ConnectionFactory.GetConnection();
             SqlCommand cmd = new SqlCommand(query, connection);

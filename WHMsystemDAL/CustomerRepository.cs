@@ -22,7 +22,7 @@ namespace WHMsystemDAL
                 {
                     return new Customer
                     {
-                        CustomerId = (int)reader["customer_id"],
+                        CustomerId = customerId,
                         FirstName = (string)reader["first_name"],
                         LastName = (string)reader["last_name"],
                         Email = reader["email"] == DBNull.Value ? string.Empty : (string)reader["email"],

@@ -9,12 +9,12 @@ namespace WHMsystemDAL
 {
     public class SupplierRepository
     {
-        public Supplier GetSupplierById(int SupplierId)
+        public Supplier GetSupplierById(int supplierId)
         {
             string query = "SELECT * FROM Suppliers WHERE Supplier_id = @Supplier_id";
             SqlConnection cnn = ConnectionFactory.GetConnection();
             SqlCommand cmd = new SqlCommand(query, cnn);
-            cmd.Parameters.AddWithValue("@Supplier_id", SupplierId);
+            cmd.Parameters.AddWithValue("@Supplier_id", supplierId);
 
             try
             {
@@ -24,7 +24,7 @@ namespace WHMsystemDAL
                 {
                     return new Supplier
                     {
-                        SupplierId = (int)reader["Supplier_id"],
+                        SupplierId = supplierId,
                         FirstName = (string)reader["first_name"],
                         LastName = (string)reader["last_name"],
                         Email = reader["email"] == DBNull.Value ? string.Empty : (string)reader["email"],
