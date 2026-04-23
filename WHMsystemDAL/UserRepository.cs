@@ -1,0 +1,198 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data.SqlClient;
+using WHMsystem.Models;
+namespace WHMsystemDAL
+{
+    public class UserRepository
+    {
+        public List<User> GetAllUsers()
+        {
+            List<User> users = new List<User>();
+            string query = "SELECT * FROM users";
+            SqlConnection connection = ConnectionFactory.GetConnection();
+            SqlCommand cmd = new SqlCommand(query, connection);
+
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = cmd.ExecuteReader();
+
+                if (!reader.HasRows)
+                    return null;
+
+                while (reader.Read())
+                {
+                    users.Add(new User()
+                    {
+                        UserId = (int)reader["UserId"],
+                        Username = (string)reader["username"],
+                        Password = (string)reader["password"],
+                        FirstName = (string)reader["first_name"],
+                        LastName = (string)reader["last_name"],
+                        Email = (string)reader["email"],
+                        IsActive = (bool)reader["is_active"],
+                        CreatedAt = (DateTime)reader["created_at"],
+                        RoleId = (int)reader["role_id"],
+
+                    });
+                }
+                reader.Close();
+            }
+            catch { }
+            finally
+            {
+                connection.Close();
+            }
+            return users;
+        }
+        public User GetUserById(int id)
+        {
+            string query = "SELECT * FROM users WHERE user_id = @UserId";
+            SqlConnection connection = ConnectionFactory.GetConnection();
+            SqlCommand cmd = new SqlCommand(query, connection);
+
+            cmd.Parameters.AddWithValue("@UserId", id);
+
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = cmd.ExecuteReader();
+                if (reader.Read())
+                {
+                    return new User()
+                    {
+                        UserId = id,
+                        Username = (string)reader["username"],
+                        Password = (string)reader["password"],
+                        FirstName = (string)reader["first_name"],
+                        LastName = (string)reader["last_name"],
+                        Email = (string)reader["email"],
+                        IsActive = (bool)reader["is_active"],
+                        CreatedAt = (DateTime)reader["created_at"],
+                        RoleId = (int)reader["role_id"],
+
+                    };
+                }
+                reader.Close();
+            }
+            catch { }
+            finally
+            {
+                connection.Close();
+            }
+            return null;
+        }
+        public bool UpdateUser(User user)
+        {
+            string query = @"UPDATE users
+   SET username = @Username
+      ,password = @Password
+      ,first_name = @FirstName
+      ,last_name = @LastName
+      ,email = @Email
+      ,is_active = @IsActive
+      ,role_id = @RoleId
+ WHERE user_id = @UserId";
+            SqlConnection connection = ConnectionFactory.GetConnection();
+            SqlCommand cmd = new SqlCommand(query, connection);
+
+            cmd.Parameters.AddWithValue("@Username", user.Username);
+            cmd.Parameters.AddWithValue("@Password", user.Password);
+            cmd.Parameters.AddWithValue("@FirstName", user.FirstName);
+            cmd.Parameters.AddWithValue("@LastName", user.LastName);
+            cmd.Parameters.AddWithValue("@Email", user.Email);
+            cmd.Parameters.AddWithValue("@IsActive", user.IsActive);
+            cmd.Parameters.AddWithValue("@RoleId", user.RoleId);
+
+            cmd.Parameters.AddWithValue("@UserId", user.UserId);
+            try
+            {
+                connection.Open();
+                int rowsAffected = cmd.ExecuteNonQuery();
+                return rowsAffected > 0;
+            }
+            catch { }
+            finally
+            {
+                connection.Close();
+            }
+            return false;
+        }
+        public bool DeleteUser(int id)
+        {
+            string query = "DELETE FROM users WHERE user_id = @UserId";
+            SqlConnection connection = ConnectionFactory.GetConnection();
+            SqlCommand cmd = new SqlCommand(query, connection);
+
+            cmd.Parameters.AddWithValue("@UserId", id);
+
+            try
+            {
+                connection.Open();
+                int rowsAffected = cmd.ExecuteNonQuery();
+                return rowsAffected > 0;
+            }
+            catch { }
+            finally
+            {
+                connection.Close();
+            }
+            return false;
+
+        }
+        public bool AddNewUser(User user)
+        {
+            string query = @"INSERT INTO users
+           (username
+           ,password
+           ,first_name
+           ,last_name
+           ,email
+           ,is_active
+           ,created_at
+           ,role_id)
+     VALUES
+           ( @Usernames
+           , @Password
+           , @FirstName
+           , @LastName
+           , @Email
+           , @IsActive
+           , @CreatedAt
+           , @RoleId);SELECT SCOPE_IDENTITY()";
+            SqlConnection connection = ConnectionFactory.GetConnection();
+            SqlCommand cmd = new SqlCommand(query, connection);
+
+            cmd.Parameters.AddWithValue("@Username", user.Username);
+            cmd.Parameters.AddWithValue("@Password", user.Password);
+            cmd.Parameters.AddWithValue("@FirstName", user.FirstName);
+            cmd.Parameters.AddWithValue("@LastName", user.LastName);
+            cmd.Parameters.AddWithValue("@Email", user.Email);
+            cmd.Parameters.AddWithValue("@IsActive", user.IsActive);
+            // set the User created at time
+            user.CreatedAt = DateTime.Now;
+            cmd.Parameters.AddWithValue("@CreatedAt", user.CreatedAt);
+            cmd.Parameters.AddWithValue("@RoleId", user.RoleId);
+
+            try
+            {
+                connection.Open();
+                object result = cmd.ExecuteScalar();
+                if (result != null && int.TryParse(result.ToString(), out int insertedId))
+                {
+                    user.UserId = insertedId;
+                    return true;
+                }
+            }
+            catch { }
+            finally
+            {
+                connection.Close();
+            }
+            return false;
+
+        }
+
+    }
+}

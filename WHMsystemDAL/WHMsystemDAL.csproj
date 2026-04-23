@@ -48,8 +48,10 @@
     <Compile Include="InventoryRepository.cs" />
     <Compile Include="ItemRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RoleRepository.cs" />
     <Compile Include="SupplierRepository.cs" />
     <Compile Include="SectionRepository.cs" />
+    <Compile Include="UserRepository.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\WHMsystem.Models\WHMsystem.Models.csproj">
