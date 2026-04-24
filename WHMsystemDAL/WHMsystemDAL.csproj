@@ -49,6 +49,7 @@
     <Compile Include="ItemRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RoleRepository.cs" />
+    <Compile Include="StockTransactionRepository.cs" />
     <Compile Include="SupplierRepository.cs" />
     <Compile Include="SectionRepository.cs" />
     <Compile Include="UserRepository.cs" />

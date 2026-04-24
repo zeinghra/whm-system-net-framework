@@ -179,7 +179,7 @@ namespace WHMsystemDAL
             return null;
         }
 
-        public int GetItemQuantityInSection(int ItemId, int SectionId)
+        public static int GetItemQuantityInSection(int ItemId, int SectionId)
         {
             
 
@@ -245,7 +245,7 @@ namespace WHMsystemDAL
             return 0;
         }
 
-        public bool IsInventoryExists(int itemId,int sectionId)
+        public static bool IsInventoryExists(int itemId,int sectionId)
         {
             
 
@@ -278,7 +278,36 @@ namespace WHMsystemDAL
 
         }
 
-        public bool UpdateQuantity(Inventory inventory)
+        public static bool AddIfNotExists(int itemId,int sectionId,int Quantity)
+        {
+            int rowsAffected = 0;
+
+            SqlConnection conn = ConnectionFactory.GetConnection();
+            string query = @"insert into inventory(item_id,section_id,quantity,last_updated)
+                            Values(@ItemId,@SectionId,@Quantity,GetDate());";
+
+            SqlCommand cmd = new SqlCommand(query, conn);
+            cmd.Parameters.AddWithValue("@ItemId", itemId);
+            cmd.Parameters.AddWithValue("@SectionId", sectionId);
+            cmd.Parameters.AddWithValue("@Quantity", Quantity);
+
+            try
+            {
+                conn.Open();
+                rowsAffected = cmd.ExecuteNonQuery();
+            }
+
+            catch (Exception ex)
+            {
+
+            }
+
+            finally { conn.Close(); }
+
+            return rowsAffected > 0;
+        }
+
+        public static bool UpdateQuantity(int ItemId,int SectionId,int Quantity)
         {
             int rowsAffected = 0;
 
@@ -286,18 +315,15 @@ namespace WHMsystemDAL
 
             string query = @"Update inventory 
                              Set quantity = @Quantity,
-                                 last_updated = @LastUpdated
+                                 last_updated = GetDate()
                              Where item_id = @ItemId and section_id = @SectionId;";
 
-            
-            SqlCommand cmd = new SqlCommand(query,conn);
 
-            inventory.LastUpdated = DateTime.Now;
+            SqlCommand cmd = new SqlCommand(query, conn);   
+            cmd.Parameters.AddWithValue("@ItemId", ItemId);
+            cmd.Parameters.AddWithValue("@SectionId", SectionId);
+            cmd.Parameters.AddWithValue("@Quantity",Quantity);
             
-            cmd.Parameters.AddWithValue("@ItemId", inventory.ItemId);
-            cmd.Parameters.AddWithValue("@SectionId", inventory.SectionId);
-            cmd.Parameters.AddWithValue("@Quantity",inventory.Quantity);
-            cmd.Parameters.AddWithValue("@LastUpdated", inventory.LastUpdated);
 
             try
             {

@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using WHMsystem.Models;
 using WHMsystemDAL;
 
@@ -26,21 +27,26 @@ namespace WHMsystemBLL
         {
             return _inventoryRepo.GetIteminSection(itemId, sectionId);
         }
-        public int GetItemQuantityInSection(int ItemId, int SectionId)
+        public static int GetItemQuantityInSection(int ItemId, int SectionId)
         {
-            return _inventoryRepo.GetItemQuantityInSection(ItemId, SectionId);
+            return InventoryRepository.GetItemQuantityInSection(ItemId, SectionId);
         }
         public int GetTotalQuantity(int itemId)
         {
             return _inventoryRepo.GetTotalQuantity(itemId);
         }
-        public bool IsInventoryExists(int itemId, int sectionId)
+        public static bool IsInventoryExists(int itemId, int sectionId)
         {
-            return _inventoryRepo.IsInventoryExists(itemId, sectionId);
+            return InventoryRepository.IsInventoryExists(itemId, sectionId);
         }
-        public bool UpdateQuantity(Inventory inventory)
+        public static bool UpdateQuantity(int ItemId,int SectionId,int Quantity)
         {
-            return _inventoryRepo.UpdateQuantity(inventory);
+            if(!IsInventoryExists(ItemId, SectionId))
+            {
+                return InventoryRepository.AddIfNotExists(ItemId, SectionId, Quantity);
+            }
+            else
+                return InventoryRepository.UpdateQuantity(ItemId, SectionId, Quantity);
         }
     }
 }
