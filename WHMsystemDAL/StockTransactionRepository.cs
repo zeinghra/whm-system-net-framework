@@ -6,6 +6,8 @@ using System.Threading.Tasks;
 using System.Data.SqlClient;
 using WHMsystem.Models;
 using static System.Collections.Specialized.BitVector32;
+using System.Runtime.InteropServices;
+using System.Threading;
 
 namespace WHMsystemDAL
 {
@@ -228,7 +230,7 @@ namespace WHMsystemDAL
             return list;
         }
         
-        //By User &By User on Item & by user on section & by user on item in section & By 2ayre
+        //By User &By User on Item & by user on section & by user on item in section
 
         public bool AddNewTransaction(StockTransaction transaction)
         {
@@ -280,7 +282,71 @@ namespace WHMsystemDAL
 
         }
 
+        public bool DeleteTransaction(int transactionId)
+        {
+            int rowsAffected = 0;
 
+            SqlConnection conn = ConnectionFactory.GetConnection();
 
+            string query = "delete from stock_transaction where transaction_id = @TransactionId";
+
+            SqlCommand cmd = new SqlCommand(query, conn);
+            cmd.Parameters.AddWithValue("@TransactionId",transactionId);
+
+            try
+            {
+                conn.Open();
+                rowsAffected = cmd.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+            }
+            finally { conn.Close(); }
+
+            return rowsAffected > 0;
+
+        }
+        public bool UpdateTransaction(StockTransaction transaction)
+        {
+            int rowsAffected = 0;
+
+            SqlConnection conn = ConnectionFactory.GetConnection();
+
+            string query = @"UPDATE [dbo].[stock_transactions]
+                           SET [item_id] = @ItemId
+                              ,[section_id] = @SectionId
+                              ,[user_id] = @UserId
+                              ,[type] = @Type
+                              ,[quantity] = @Quantity
+                              ,[reference_type] = @ReferenceType
+                              ,[reference_id] = @ReferenceId
+                              ,[transaction_date] =@TransactionDate
+                         WHERE transaction_id = TransactionId;";
+
+            SqlCommand cmd = new SqlCommand(query,conn);
+            cmd.Parameters.AddWithValue("@ItemId", transaction.ItemId);
+            cmd.Parameters.AddWithValue("@SectionId", transaction.SectionId);
+            cmd.Parameters.AddWithValue("@UserId", transaction.UserId);
+            cmd.Parameters.AddWithValue("@Type", (int)transaction.Type);
+            cmd.Parameters.AddWithValue("@Quantity", transaction.Quantity);
+            cmd.Parameters.AddWithValue("@ReferenceType", (int)transaction.ReferenceType);
+            if (transaction.ReferenceId == null) cmd.Parameters.AddWithValue("@ReferenceId", DBNull.Value);
+            else cmd.Parameters.AddWithValue("@ReferenceId", transaction.ReferenceId);
+            cmd.Parameters.AddWithValue("@TransactionDate", transaction.TransactionDate);
+
+            try
+            {
+                conn.Open();
+                rowsAffected = cmd.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+
+            }
+            finally
+            { conn.Close(); }
+
+            return rowsAffected > 0;
+        }
     }
 }

@@ -14,12 +14,11 @@ namespace WHMsystemBLL
     {
         private readonly StockTransactionRepository _stockTransactionRepo;
 
-        bool CheckQuantity(int quantityInStock,int outQuantity)
+        private bool _CheckQuantity(int quantityInStock,int outQuantity)
         {
             return quantityInStock>=outQuantity;
         }
- 
-        bool NewQuantity(StockTransaction.enTransactionType transType,int quantityInStock,int transQuantity,ref int newQuantity)
+        private bool _GetNewQuantityIfPossible(StockTransaction.enTransactionType transType,int quantityInStock,int transQuantity,ref int newQuantity)
         {
             bool result = false;
 
@@ -27,7 +26,7 @@ namespace WHMsystemBLL
             {
                 case StockTransaction.enTransactionType.IN:
                     {
-                        if (CheckQuantity(quantityInStock, transQuantity))
+                        if (_CheckQuantity(quantityInStock, transQuantity))
                         {
                             newQuantity = quantityInStock + transQuantity;
                             result= true;       
@@ -40,7 +39,7 @@ namespace WHMsystemBLL
                     }
                 case StockTransaction.enTransactionType.OUT:
                     {
-                        if (CheckQuantity(quantityInStock, transQuantity))
+                        if (_CheckQuantity(quantityInStock, transQuantity))
                         {
                             newQuantity = quantityInStock - transQuantity;
                             result= true;
@@ -55,12 +54,32 @@ namespace WHMsystemBLL
             return result;
         }
 
+        public List<StockTransaction> GetAllTransactions()
+        {
+            return _stockTransactionRepo.GetAllTransactions();
+        }
+        public StockTransaction FindTransactionById(int transactionId)
+        {
+            return _stockTransactionRepo.GetTransactionById(transactionId);
+        }
+        public List<StockTransaction> GetTransactionsByItem(int itemId)
+        {
+            return _stockTransactionRepo.GetTransactionsByItem(itemId);
+        }
+        public List<StockTransaction> GetTransactionsBySection(int sectionId)
+        {
+            return _stockTransactionRepo.GetTransactionsBySection(sectionId);
+        }
+        public List<StockTransaction> GetTransactionsByItemInSection(int itemId, int sectionId)
+        {
+            return _stockTransactionRepo.GetTransactionsByItemInSection(itemId, sectionId);
+        }
         public bool AddNewTransaction(StockTransaction transaction)
         {
             int quantityInStock = InventoryService.GetItemQuantityInSection(transaction.ItemId, transaction.SectionId);
             int newQuantity = 0;
 
-            if (NewQuantity(transaction.Type, quantityInStock, transaction.Quantity, ref newQuantity))
+            if (_GetNewQuantityIfPossible(transaction.Type, quantityInStock, transaction.Quantity, ref newQuantity))
             {
                 if (InventoryService.UpdateQuantity(transaction.ItemId, transaction.SectionId, newQuantity))
                 {
@@ -68,7 +87,15 @@ namespace WHMsystemBLL
                 }
                 else return false;
             }
-            else return false;    
+            else return false;
+        }
+        public bool DeleteTransaction(int id)
+        {
+            return _stockTransactionRepo.DeleteTransaction(id);
+        }
+        public bool UpdateTransaction(StockTransaction transaction)
+        {
+            return _stockTransactionRepo.UpdateTransaction(transaction);
         }
     }
 }
