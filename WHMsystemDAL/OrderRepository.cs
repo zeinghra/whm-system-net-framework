@@ -65,8 +65,8 @@ namespace WHMsystemDAL
                         UserId = (int)reader["user_id"],
                         PlacedDate = (DateTime)reader["placed_date"],
                         Status = (Order.enOrderStatus)reader["status"],
-                        TotalValue = reader["total_value"] == DBNull.Value ? 0.00 : (double)reader["total_value"],
-                        FullFillmentDate = reader["fullfillment_date"] == DBNull.Value ? DateTime.MinValue : (DateTime)reader["fullfillment_date"],
+                        TotalValue = reader["total_value"] == DBNull.Value ? null : (double?)reader["total_value"],
+                        FullFillmentDate = reader["fullfillment_date"] == DBNull.Value ? null : (DateTime?)reader["fullfillment_date"],
                     };
                 }
             }
@@ -101,8 +101,8 @@ namespace WHMsystemDAL
                         UserId = (int)reader["user_id"],
                         PlacedDate = (DateTime)reader["placed_date"],
                         Status = (Order.enOrderStatus)reader["status"],
-                        TotalValue = reader["total_value"] == DBNull.Value ? 0.00 : (double)reader["total_value"],
-                        FullFillmentDate = reader["fullfillment_date"] == DBNull.Value ? DateTime.MinValue : (DateTime)reader["fullfillment_date"],
+                        TotalValue = reader["total_value"] == DBNull.Value ? null : (double?)reader["total_value"],
+                        FullFillmentDate = reader["fullfillment_date"] == DBNull.Value ? null : (DateTime?)reader["fullfillment_date"],
                     });
                 }
                 return orders;
@@ -141,8 +141,8 @@ namespace WHMsystemDAL
                         UserId = (int)reader["user_id"],
                         PlacedDate = (DateTime)reader["placed_date"],
                         Status = (Order.enOrderStatus)reader["status"],
-                        TotalValue = reader["total_value"] == DBNull.Value ? 0.00 : (double)reader["total_value"],
-                        FullFillmentDate = reader["fullfillment_date"] == DBNull.Value ? DateTime.MinValue : (DateTime)reader["fullfillment_date"],
+                        TotalValue = reader["total_value"] == DBNull.Value ? null : (double?)reader["total_value"],
+                        FullFillmentDate = reader["fullfillment_date"] == DBNull.Value ? null : (DateTime?)reader["fullfillment_date"],
                     });
                 }
                 return orders;

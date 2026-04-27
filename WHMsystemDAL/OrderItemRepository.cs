@@ -1,11 +1,12 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Data.SqlClient;
 using WHMsystem.Models;
 namespace WHMsystemDAL
 {
     public class OrderItemRepository
     {
-        public OrderItem GetOrderItem(int OrderId, int ItemId, int SectionId)
+        public OrderItem GetOrderItem(int OrderId, int ItemId, int? SectionId)
         {
             string query = @"SELECT * FROM order_items WHERE order_id = @OrderId, item_id = @ItemId, section_id = @SectionId";
             SqlConnection connection = ConnectionFactory.GetConnection();
@@ -47,7 +48,11 @@ namespace WHMsystemDAL
 
             cmd.Parameters.AddWithValue("@OrderId", orderItem.OrderId);
             cmd.Parameters.AddWithValue("@ItemId", orderItem.ItemId);
-            cmd.Parameters.AddWithValue("@SectionId", orderItem.SectionId);
+            if (orderItem.SectionId != null)
+                cmd.Parameters.AddWithValue("@SectionId", orderItem.SectionId);
+            else
+                cmd.Parameters.AddWithValue("@SectionId", DBNull.Value);
+
             cmd.Parameters.AddWithValue("@Quantity", orderItem.Quantity);
             cmd.Parameters.AddWithValue("@UnitPrice", orderItem.UnitPrice);
 
@@ -65,15 +70,35 @@ namespace WHMsystemDAL
             }
             return false;
         }
-        public bool DeleteOrderItem(int OrderId, int ItemId, int SectionId)
+        public bool DeleteOrderItem(int OrderId, int ItemId)
         {
-            string query = @"DELETE FROM order_items WHERE order_id = @OrderId, item_id = @ItemId, section_id = @SectionId";
+            string query = @"DELETE FROM order_items WHERE order_id = @OrderId, item_id = @ItemId";
             SqlConnection connection = ConnectionFactory.GetConnection();
             SqlCommand cmd = new SqlCommand(query, connection);
 
             cmd.Parameters.AddWithValue("@OrderId", OrderId);
             cmd.Parameters.AddWithValue("@ItemId", ItemId);
-            cmd.Parameters.AddWithValue("@SectionId", SectionId);
+
+            try
+            {
+                connection.Open();
+                int rowsAffected = cmd.ExecuteNonQuery();
+                return rowsAffected > 0;
+            }
+            catch { }
+            finally
+            {
+                connection.Close();
+            }
+            return false;
+        }
+        public bool DeleteAllOrderItemsForOrder(int OrderId)
+        {
+            string query = @"DELETE FROM order_items WHERE order_id = @OrderId";
+            SqlConnection connection = ConnectionFactory.GetConnection();
+            SqlCommand cmd = new SqlCommand(query, connection);
+
+            cmd.Parameters.AddWithValue("@OrderId", OrderId);
 
             try
             {
@@ -96,7 +121,11 @@ namespace WHMsystemDAL
 
             cmd.Parameters.AddWithValue("@OrderId", orderItem.OrderId);
             cmd.Parameters.AddWithValue("@ItemId", orderItem.ItemId);
-            cmd.Parameters.AddWithValue("@SectionId", orderItem.SectionId);
+            if (orderItem.SectionId != null)
+                cmd.Parameters.AddWithValue("@SectionId", orderItem.SectionId);
+            else
+                cmd.Parameters.AddWithValue("@SectionId", DBNull.Value);
+
             cmd.Parameters.AddWithValue("@Quantity", orderItem.Quantity);
             cmd.Parameters.AddWithValue("@UnitPrice", orderItem.UnitPrice);
 
@@ -135,7 +164,7 @@ namespace WHMsystemDAL
                     {
                         OrderId = OrderId,
                         ItemId = (int)reader["item_id"],
-                        SectionId = (int)reader["section_id"],
+                        SectionId = reader["section_id"] == null ? null : (int?)reader["section_id"],
                         Quantity = (int)reader["quantity"],
                         UnitPrice = (double)reader["price"]
                     });
