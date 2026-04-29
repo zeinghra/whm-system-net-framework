@@ -33,7 +33,8 @@ namespace WHMsystemBLL
                         }
                         else
                         {
-                            newQuantity = -1;  
+                            newQuantity = -1;
+                            //or throw new exception
                         }
                         break;
                     }
@@ -47,6 +48,7 @@ namespace WHMsystemBLL
                         else
                         {
                             newQuantity = -1;
+                            //or throw new exception
                         }
                         break;
                     }
@@ -77,6 +79,7 @@ namespace WHMsystemBLL
         public bool AddNewTransaction(StockTransaction transaction)
         {
             int quantityInStock = InventoryService.GetItemQuantityInSection(transaction.ItemId, transaction.SectionId);
+
             int newQuantity = 0;
 
             if (_GetNewQuantityIfPossible(transaction.Type, quantityInStock, transaction.Quantity, ref newQuantity))
