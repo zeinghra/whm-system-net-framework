@@ -1,12 +1,11 @@
 ﻿using System.Collections.Generic;
-using System.Runtime.InteropServices;
 using WHMsystem.Models;
 using WHMsystemDAL;
 
 namespace WHMsystemBLL
 {
-    
-    
+
+
     public class InventoryService
     {
         private readonly InventoryRepository _inventoryRepo = new InventoryRepository();
@@ -39,9 +38,9 @@ namespace WHMsystemBLL
         {
             return InventoryRepository.IsInventoryExists(itemId, sectionId);
         }
-        public static bool UpdateQuantity(int ItemId,int SectionId,int Quantity)
+        public bool UpdateQuantity(int ItemId, int SectionId, int Quantity)
         {
-            if(!IsInventoryExists(ItemId, SectionId))
+            if (!IsInventoryExists(ItemId, SectionId))
             {
                 return InventoryRepository.AddIfNotExists(ItemId, SectionId, Quantity);
             }
