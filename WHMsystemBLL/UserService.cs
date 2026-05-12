@@ -8,6 +8,32 @@ namespace WHMsystemBLL
     {
         private readonly UserRepository _usersRepo = new UserRepository();
 
+        public bool Login(string username, string password)
+        {
+            User user = _usersRepo.GetUserByUsername(username);
+
+            if (user == null) return false; // user doesn't exist
+
+            if (!VerifyPasswordHash(password, user.Password))
+                return false;
+
+            UserSession.UserId = user.UserId;
+            UserSession.Username = user.Username;
+            UserSession.Role = _usersRepo.GetRoleNameById(user.RoleId);
+
+            return true;
+        }
+
+        public void Logout()
+        {
+            UserSession.Clear();
+        }
+
+        private bool VerifyPasswordHash(string password, string storedHash)
+        {
+            return (password == storedHash);
+        }
+
         public List<User> GetAllUsers()
         {
             return _usersRepo.GetAllUsers();

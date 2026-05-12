@@ -83,6 +83,43 @@ namespace WHMsystemDAL
             }
             return null;
         }
+        public User GetUserByUsername(string username)
+        {
+            string query = "SELECT * FROM users WHERE username = @Username";
+            SqlConnection connection = ConnectionFactory.GetConnection();
+            SqlCommand cmd = new SqlCommand(query, connection);
+
+            cmd.Parameters.AddWithValue("@Username", username);
+
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = cmd.ExecuteReader();
+                if (reader.Read())
+                {
+                    return new User()
+                    {
+                        UserId = (int)reader["user_id"],
+                        Username = username,
+                        Password = (string)reader["password"],
+                        FirstName = (string)reader["first_name"],
+                        LastName = (string)reader["last_name"],
+                        Email = (string)reader["email"],
+                        IsActive = (bool)reader["is_active"],
+                        CreatedAt = (DateTime)reader["created_at"],
+                        RoleId = (int)reader["role_id"],
+
+                    };
+                }
+                reader.Close();
+            }
+            catch { }
+            finally
+            {
+                connection.Close();
+            }
+            return null;
+        }
         public bool UpdateUser(User user)
         {
             string query = @"UPDATE users
@@ -194,5 +231,30 @@ namespace WHMsystemDAL
 
         }
 
+        public string GetRoleNameById(int roleId)
+        {
+            string query = "SELECT role_name FROM roles WHERE role_id = @roleId";
+            SqlConnection connection = ConnectionFactory.GetConnection();
+            SqlCommand cmd = new SqlCommand(query, connection);
+
+            cmd.Parameters.AddWithValue("@roleId", roleId);
+
+            try
+            {
+                connection.Open();
+                object result = cmd.ExecuteScalar();
+                if (result != null)
+                {
+                    return result.ToString();
+                }
+
+            }
+            catch { }
+            finally
+            {
+                connection.Close();
+            }
+            return null;
+        }
     }
 }
