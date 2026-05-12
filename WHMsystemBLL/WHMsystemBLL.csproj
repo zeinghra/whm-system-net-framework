@@ -44,6 +44,7 @@
     <Compile Include="AlertService.cs" />
     <Compile Include="CategoryService.cs" />
     <Compile Include="CustomerService.cs" />
+    <Compile Include="DamagedItemService.cs" />
     <Compile Include="InventoryService.cs" />
     <Compile Include="ItemService.cs" />
     <Compile Include="OrderService.cs" />
