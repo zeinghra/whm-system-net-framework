@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Collections.Generic;
 using WHMsystem.Models;
 using WHMsystemDAL;
 
@@ -12,13 +7,14 @@ namespace WHMsystemBLL
 {
     public class StockTransactionService
     {
-        private readonly StockTransactionRepository _stockTransactionRepo;
+        private readonly StockTransactionRepository _stockTransactionRepo = new StockTransactionRepository();
+        private readonly InventoryService _inventoryService = new InventoryService();
 
-        private bool _CheckQuantity(int quantityInStock,int outQuantity)
+        private bool _CheckQuantity(int quantityInStock, int outQuantity)
         {
-            return quantityInStock>=outQuantity;
+            return quantityInStock >= outQuantity;
         }
-        private bool _GetNewQuantityIfPossible(StockTransaction.enTransactionType transType,int quantityInStock,int transQuantity,ref int newQuantity)
+        private bool _GetNewQuantityIfPossible(StockTransaction.enTransactionType transType, int quantityInStock, int transQuantity, ref int newQuantity)
         {
             bool result = false;
 
@@ -29,7 +25,7 @@ namespace WHMsystemBLL
                         if (_CheckQuantity(quantityInStock, transQuantity))
                         {
                             newQuantity = quantityInStock + transQuantity;
-                            result= true;       
+                            result = true;
                         }
                         else
                         {
@@ -43,7 +39,7 @@ namespace WHMsystemBLL
                         if (_CheckQuantity(quantityInStock, transQuantity))
                         {
                             newQuantity = quantityInStock - transQuantity;
-                            result= true;
+                            result = true;
                         }
                         else
                         {
@@ -78,13 +74,13 @@ namespace WHMsystemBLL
         }
         public bool AddNewTransaction(StockTransaction transaction)
         {
-            int quantityInStock = InventoryService.GetItemQuantityInSection(transaction.ItemId, transaction.SectionId);
+            int quantityInStock = _inventoryService.GetItemQuantityInSection(transaction.ItemId, transaction.SectionId);
 
             int newQuantity = 0;
 
             if (_GetNewQuantityIfPossible(transaction.Type, quantityInStock, transaction.Quantity, ref newQuantity))
             {
-                if (InventoryService.UpdateQuantity(transaction.ItemId, transaction.SectionId, newQuantity))
+                if (_inventoryService.UpdateQuantity(transaction.ItemId, transaction.SectionId, newQuantity))
                 {
                     return _stockTransactionRepo.AddNewTransaction(transaction);
                 }

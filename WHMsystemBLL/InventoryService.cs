@@ -4,8 +4,6 @@ using WHMsystemDAL;
 
 namespace WHMsystemBLL
 {
-
-
     public class InventoryService
     {
         private readonly InventoryRepository _inventoryRepo = new InventoryRepository();
@@ -26,7 +24,7 @@ namespace WHMsystemBLL
         {
             return _inventoryRepo.GetIteminSection(itemId, sectionId);
         }
-        public static int GetItemQuantityInSection(int ItemId, int SectionId)
+        public int GetItemQuantityInSection(int ItemId, int SectionId)
         {
             return InventoryRepository.GetItemQuantityInSection(ItemId, SectionId);
         }
@@ -34,7 +32,7 @@ namespace WHMsystemBLL
         {
             return _inventoryRepo.GetTotalQuantity(itemId);
         }
-        public static bool IsInventoryExists(int itemId, int sectionId)
+        public bool IsInventoryExists(int itemId, int sectionId)
         {
             return InventoryRepository.IsInventoryExists(itemId, sectionId);
         }
