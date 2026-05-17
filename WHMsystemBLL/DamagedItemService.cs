@@ -6,14 +6,29 @@ using System.Threading.Tasks;
 using WHMsystemDAL;
 using WHMsystem.Models;
 using System.Linq.Expressions;
+using System.Runtime.CompilerServices;
 
 namespace WHMsystemBLL
 {
     public class DamagedItemService
     {
-        DamagedItemRepository _damageRepo;
-        StockTransactionService _stockTransaction;
+        private readonly DamagedItemRepository _damageRepo=new DamagedItemRepository();
+        private readonly StockTransactionService _stockTransaction=new StockTransactionService();
+        private readonly ActivityLogService _activityLogService=new ActivityLogService();
 
+
+        private bool _GenerateAddDamageLog(int damagedItemID)
+        {
+            ActivityLog activityLog = new ActivityLog()
+            {
+                UserId = UserSession.UserId,
+                Action = ActivityLog.enActivityAction.Add,
+                TableName = "damaged_items",
+                RecordId = damagedItemID,
+                Details = "Added DamagedItems and Updated Quantity"
+            };
+            return _activityLogService.AddNewLog(activityLog);
+        }
         private bool _GenerateTransaction(DamagedItem damage)
         {
 
@@ -27,7 +42,7 @@ namespace WHMsystemBLL
                 ReferenceType = StockTransaction.enReferenceType.Damage,
                 ReferenceId = damage.DamagedId,
             };
-            bool transactionAdded = _stockTransaction.AddNewTransaction(transaction);
+            bool transactionAdded = _stockTransaction.AddNewTransaction(transaction,false);
 
             if (!transactionAdded)
             {
@@ -56,7 +71,8 @@ namespace WHMsystemBLL
                 return false;
             }
 
-            return true;
+            return _GenerateAddDamageLog(damage.DamagedId);
+            
         }
 
         public bool DeleteDamageItem(int damageItemId)

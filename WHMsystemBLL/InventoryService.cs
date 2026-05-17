@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System.CodeDom.Compiler;
+using System.Collections.Generic;
 using WHMsystem.Models;
 using WHMsystemDAL;
 
@@ -7,7 +8,29 @@ namespace WHMsystemBLL
     public class InventoryService
     {
         private readonly InventoryRepository _inventoryRepo = new InventoryRepository();
-
+        private readonly ActivityLogService _activityLogService= new ActivityLogService();
+        private bool _GenerateUpdateQuantityLog(int ItemId,int SectionId)
+        {
+            ActivityLog log = new ActivityLog()
+            {
+                UserId = UserSession.UserId,
+                Action = ActivityLog.enActivityAction.Update,
+                TableName = "Inventory",
+                Details = $"Updated Quantity Of item{ItemId} in section{SectionId}"
+            };
+            return _activityLogService.AddNewLog(log);
+        }
+        private bool _GenerateAddQuantityIfNotExistsLog(int ItemId,int SectionId)
+        {
+            ActivityLog log = new ActivityLog()
+            {
+                UserId = UserSession.UserId,
+                Action = ActivityLog.enActivityAction.Add,
+                TableName = "Inventory",
+                Details = $"Added New Inventory Of item{ItemId} in section{SectionId}"
+            };
+            return _activityLogService.AddNewLog(log);
+        }
         public List<Inventory> GetAllItemsInAllSections()
         {
             return _inventoryRepo.GetAllItemsInAllSections();
@@ -36,14 +59,36 @@ namespace WHMsystemBLL
         {
             return InventoryRepository.IsInventoryExists(itemId, sectionId);
         }
-        public bool UpdateQuantity(int ItemId, int SectionId, int Quantity)
+        public bool UpdateQuantity(int ItemId, int SectionId, int Quantity,bool GenerateLogs=true)
         {
+            bool UpdatedQuantity = false;
             if (!IsInventoryExists(ItemId, SectionId))
             {
-                return InventoryRepository.AddIfNotExists(ItemId, SectionId, Quantity);
+                if (InventoryRepository.AddIfNotExists(ItemId, SectionId, Quantity))
+                {
+
+                    if (GenerateLogs)
+                    {
+                        UpdatedQuantity = _GenerateAddQuantityIfNotExistsLog(ItemId, SectionId);
+                    }
+                    else
+                        UpdatedQuantity = true;
+
+                }
             }
             else
-                return InventoryRepository.UpdateQuantity(ItemId, SectionId, Quantity);
+            {
+                if (InventoryRepository.UpdateQuantity(ItemId, SectionId, Quantity))
+                {
+                    if(GenerateLogs)
+                    {
+                        UpdatedQuantity = _GenerateUpdateQuantityLog(ItemId, SectionId);
+                    }
+                    else UpdatedQuantity=true;
+                    
+                }
+            }
+            return UpdatedQuantity;
         }
     }
 }

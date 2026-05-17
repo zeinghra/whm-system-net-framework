@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using WHMsystem.Models;
 using WHMsystemDAL;
 
@@ -7,6 +8,29 @@ namespace WHMsystemBLL
     public class UserService
     {
         private readonly UserRepository _usersRepo = new UserRepository();
+        private readonly ActivityLogService _activityLogService = new ActivityLogService();
+        private bool _GenerateLogInLog(int userId,string UserName)
+        {
+            ActivityLog log = new ActivityLog()
+            {
+                UserId = userId,
+                Action = ActivityLog.enActivityAction.Login,
+                TimeStamp = DateTime.Now,
+                Details = $"{UserName} Logged In"
+            };
+            return _activityLogService.AddNewLog(log);
+        }
+        private bool _GenerateLogOutLog(int userId,string UserName)
+        {
+            ActivityLog log = new ActivityLog()
+            {
+                UserId = userId,
+                Action = ActivityLog.enActivityAction.Logout,
+                TimeStamp = DateTime.Now,
+                Details = $"{UserName} Logged Out"
+            };
+            return _activityLogService.AddNewLog(log);
+        }
 
         public bool Login(string username, string password)
         {
@@ -21,11 +45,14 @@ namespace WHMsystemBLL
             UserSession.Username = user.Username;
             UserSession.Role = _usersRepo.GetRoleNameById(user.RoleId);
 
+            if(!_GenerateLogInLog(UserSession.UserId,UserSession.Username)) return false;
+
             return true;
         }
 
         public void Logout()
         {
+            _GenerateLogOutLog(UserSession.UserId, UserSession.Username);
             UserSession.Clear();
         }
 

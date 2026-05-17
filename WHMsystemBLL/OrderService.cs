@@ -12,6 +12,7 @@ namespace WHMsystemBLL
         private readonly OrderItemRepository _orderItemRepository = new OrderItemRepository();
         private readonly StockTransactionService _stockTransactionService = new StockTransactionService();
         private readonly InventoryService _inventoryService = new InventoryService();
+        private readonly ActivityLogService _activityLogService = new ActivityLogService();
 
         public List<Order> GetAllOrders()
         {
@@ -59,6 +60,18 @@ namespace WHMsystemBLL
             }
             return TotalValue;
         }
+        private bool _GenerateOrderLog(int OrderId,DateTime PlacedDate)
+        {
+            ActivityLog activityLog = new ActivityLog()
+            {
+                UserId=UserSession.UserId,
+                Action=ActivityLog.enActivityAction.Add,
+                TableName="Orders",
+                RecordId=OrderId,
+                TimeStamp=PlacedDate 
+            };
+            return _activityLogService.AddNewLog(activityLog);
+        }
         public bool PlaceOrder(OrderDTO orderDTO)
         {
             Order order = new Order()
@@ -86,6 +99,12 @@ namespace WHMsystemBLL
                 _DeleteAndCleanupOrder(order.OrderId);
                 return false;
             }
+
+            if(!_GenerateOrderLog(order.OrderId,order.PlacedDate))
+            {
+                return false;
+            }
+
             return true;
         }
 

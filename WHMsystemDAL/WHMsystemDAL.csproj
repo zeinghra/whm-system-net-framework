@@ -41,6 +41,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ActivityLogRepository.cs" />
     <Compile Include="AlertRepository.cs" />
     <Compile Include="CategoryRepository.cs" />
     <Compile Include="ConnectionFactory.cs" />

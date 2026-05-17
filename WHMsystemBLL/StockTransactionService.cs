@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq.Expressions;
 using WHMsystem.Models;
 using WHMsystemDAL;
 
@@ -9,6 +10,7 @@ namespace WHMsystemBLL
     {
         private readonly StockTransactionRepository _stockTransactionRepo = new StockTransactionRepository();
         private readonly InventoryService _inventoryService = new InventoryService();
+        private readonly ActivityLogService _activityLogService = new ActivityLogService();
 
         private bool _CheckQuantity(int quantityInStock, int outQuantity)
         {
@@ -52,6 +54,18 @@ namespace WHMsystemBLL
             return result;
         }
 
+        private bool GenerateTransactionLog(int transactionId)
+        {
+            ActivityLog log = new ActivityLog()
+            {
+                UserId = UserSession.UserId,
+                Action = ActivityLog.enActivityAction.Add,
+                TableName = "stock_transactions",
+                RecordId = transactionId,    
+            };
+            return _activityLogService.AddNewLog(log);
+        }
+
         public List<StockTransaction> GetAllTransactions()
         {
             return _stockTransactionRepo.GetAllTransactions();
@@ -72,7 +86,7 @@ namespace WHMsystemBLL
         {
             return _stockTransactionRepo.GetTransactionsByItemInSection(itemId, sectionId);
         }
-        public bool AddNewTransaction(StockTransaction transaction)
+        public bool AddNewTransaction(StockTransaction transaction,bool GenerateLogsForUpdating=false)
         {
             int quantityInStock = _inventoryService.GetItemQuantityInSection(transaction.ItemId, transaction.SectionId);
 
@@ -82,7 +96,11 @@ namespace WHMsystemBLL
             {
                 if (_inventoryService.UpdateQuantity(transaction.ItemId, transaction.SectionId, newQuantity))
                 {
-                    return _stockTransactionRepo.AddNewTransaction(transaction);
+                    if (_stockTransactionRepo.AddNewTransaction(transaction))
+                    {
+                        return GenerateTransactionLog(transaction.TransactionId);
+                    }
+                    else return false;
                 }
                 else return false;
             }
