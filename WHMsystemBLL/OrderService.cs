@@ -60,15 +60,15 @@ namespace WHMsystemBLL
             }
             return TotalValue;
         }
-        private bool _GenerateOrderLog(int OrderId,DateTime PlacedDate)
+        private bool _GenerateOrderLog(int OrderId, DateTime PlacedDate)
         {
             ActivityLog activityLog = new ActivityLog()
             {
-                UserId=UserSession.UserId,
-                Action=ActivityLog.enActivityAction.Add,
-                TableName="Orders",
-                RecordId=OrderId,
-                TimeStamp=PlacedDate 
+                UserId = UserSession.UserId,
+                Action = ActivityLog.enActivityAction.Add,
+                TableName = "Orders",
+                RecordId = OrderId,
+                TimeStamp = PlacedDate
             };
             return _activityLogService.AddNewLog(activityLog);
         }
@@ -77,7 +77,7 @@ namespace WHMsystemBLL
             Order order = new Order()
             {
                 CustomerId = orderDTO.CustomerId,
-                UserId = orderDTO.UserId,
+                UserId = UserSession.UserId,
                 PlacedDate = DateTime.Now,
                 Status = Order.enOrderStatus.Pending,
                 FullFillmentDate = null,
@@ -100,7 +100,7 @@ namespace WHMsystemBLL
                 return false;
             }
 
-            if(!_GenerateOrderLog(order.OrderId,order.PlacedDate))
+            if (!_GenerateOrderLog(order.OrderId, order.PlacedDate))
             {
                 return false;
             }
@@ -136,7 +136,7 @@ namespace WHMsystemBLL
             {
                 ItemId = itemId,
                 SectionId = sectionId,
-                UserId = order.UserId, // TODO : CHANGE LATER TO REAL USER
+                UserId = UserSession.UserId, // TODO : CHANGE LATER TO REAL USER
                 Type = StockTransaction.enTransactionType.OUT,
                 Quantity = quantity,
                 ReferenceType = StockTransaction.enReferenceType.Order,
@@ -159,9 +159,6 @@ namespace WHMsystemBLL
             if (!_orderItemRepository.UpdateOrderItem(orderItem))
                 throw new InvalidOperationException($"Failed to update order item (order id {order.OrderId}, item id {orderItem.ItemId}) with section id {inventory.SectionId}.");
 
-            inventory.Quantity -= quantity;
-            if (!_inventoryService.UpdateQuantity(inventory.ItemId, inventory.SectionId, inventory.Quantity))
-                throw new InvalidOperationException($"Failed to update inventory for item id {inventory.ItemId} in section {inventory.SectionId}.");
 
             return true;
         }

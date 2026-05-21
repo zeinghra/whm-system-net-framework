@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using System.Linq.Expressions;
 using WHMsystem.Models;
 using WHMsystemDAL;
 
@@ -24,7 +23,7 @@ namespace WHMsystemBLL
             {
                 case StockTransaction.enTransactionType.IN:
                     {
-                        if (_CheckQuantity(quantityInStock, transQuantity))
+                        if (true) // TODO : CHANGE IT LATER TO AN IN CONSTRAINT
                         {
                             newQuantity = quantityInStock + transQuantity;
                             result = true;
@@ -61,7 +60,7 @@ namespace WHMsystemBLL
                 UserId = UserSession.UserId,
                 Action = ActivityLog.enActivityAction.Add,
                 TableName = "stock_transactions",
-                RecordId = transactionId,    
+                RecordId = transactionId,
             };
             return _activityLogService.AddNewLog(log);
         }
@@ -86,7 +85,7 @@ namespace WHMsystemBLL
         {
             return _stockTransactionRepo.GetTransactionsByItemInSection(itemId, sectionId);
         }
-        public bool AddNewTransaction(StockTransaction transaction,bool GenerateLogsForUpdating=false)
+        public bool AddNewTransaction(StockTransaction transaction, bool GenerateLogsForUpdating = false)
         {
             int quantityInStock = _inventoryService.GetItemQuantityInSection(transaction.ItemId, transaction.SectionId);
 

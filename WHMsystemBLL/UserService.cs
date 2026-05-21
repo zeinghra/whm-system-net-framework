@@ -9,7 +9,7 @@ namespace WHMsystemBLL
     {
         private readonly UserRepository _usersRepo = new UserRepository();
         private readonly ActivityLogService _activityLogService = new ActivityLogService();
-        private bool _GenerateLogInLog(int userId,string UserName)
+        private bool _GenerateLogInLog(int userId, string UserName)
         {
             ActivityLog log = new ActivityLog()
             {
@@ -20,7 +20,7 @@ namespace WHMsystemBLL
             };
             return _activityLogService.AddNewLog(log);
         }
-        private bool _GenerateLogOutLog(int userId,string UserName)
+        private bool _GenerateLogOutLog(int userId, string UserName)
         {
             ActivityLog log = new ActivityLog()
             {
@@ -45,7 +45,7 @@ namespace WHMsystemBLL
             UserSession.Username = user.Username;
             UserSession.Role = _usersRepo.GetRoleNameById(user.RoleId);
 
-            if(!_GenerateLogInLog(UserSession.UserId,UserSession.Username)) return false;
+            if (!_GenerateLogInLog(UserSession.UserId, UserSession.Username)) return false;
 
             return true;
         }
@@ -65,25 +65,21 @@ namespace WHMsystemBLL
         {
             return _usersRepo.GetAllUsers();
         }
-
         // Get a User by its id
         public User GetUserById(int id)
         {
             return _usersRepo.GetUserById(id);
         }
-
         // Create a new User
         public bool AddNewUser(User user)
         {
             return _usersRepo.AddNewUser(user);
         }
-
         // Update an existing user
         public bool UpdateUser(User user)
         {
             return _usersRepo.UpdateUser(user);
         }
-
         // Delete a user by id
         public bool DeleteUser(int id)
         {
