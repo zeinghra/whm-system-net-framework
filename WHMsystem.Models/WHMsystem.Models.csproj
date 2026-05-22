@@ -57,7 +57,9 @@
     <Compile Include="StockTransaction.cs" />
     <Compile Include="Supplier.cs" />
     <Compile Include="Section.cs" />
+    <Compile Include="Task.cs" />
     <Compile Include="User.cs" />
+    <Compile Include="Worker.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

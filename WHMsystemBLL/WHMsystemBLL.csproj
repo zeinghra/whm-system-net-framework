@@ -54,8 +54,10 @@
     <Compile Include="StockTransactionService.cs" />
     <Compile Include="SupplierService.cs" />
     <Compile Include="SectionService.cs" />
+    <Compile Include="TaskService.cs" />
     <Compile Include="UserService.cs" />
     <Compile Include="UserSession.cs" />
+    <Compile Include="WorkerService.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\WHMsystem.Models\WHMsystem.Models.csproj">

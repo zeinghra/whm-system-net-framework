@@ -4,7 +4,7 @@ namespace WHMsystem.Models
 {
     public class Order
     {
-        public enum enOrderStatus { Pending = 1, Done = 2 };
+        public enum enOrderStatus { Pending = 1, Preparing = 2, Done = 3 };
         public int OrderId { get; set; }
         public int CustomerId { get; set; }
         public int UserId { get; set; }
