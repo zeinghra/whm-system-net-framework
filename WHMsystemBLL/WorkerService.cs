@@ -26,14 +26,21 @@ namespace WHMsystemBLL
         {
             return (_workerRepo.UpdateWorker(worker));
         }
+        public bool UpdateLastAssignedDate(int workerId, DateTime lastAssignedDate)
+        {
+            if (lastAssignedDate == null) // can't reassign date to null
+                return false;
+            return _workerRepo.UpdateWorkerLastAssignedDate(workerId, lastAssignedDate);
+        }
         public List<Worker> GetAllWorkers()
         {
             return _workerRepo.GetAllWorkers();
         }
-        public List<Worker> GetWorkersSortedByLeastRecent()
+        public List<Worker> GetAvailableWorkersSortedByLeastRecent()
         {
             return _workerRepo.GetAllWorkers()
                     .OrderBy(w => w.LastAssignedTask ?? DateTime.MinValue)
+                    .Where(w => w.IsAvailable)
                     .ToList();
         }
     }

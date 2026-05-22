@@ -258,6 +258,34 @@ namespace WHMsystemDAL
             finally { conn.Close(); }
             return list;
         }
+        public bool UpdateWorkerLastAssignedDate(int workerId, DateTime lastAssignedTaskDate)
+        {
+            int rowsAffected = 0;
 
+            SqlConnection conn = ConnectionFactory.GetConnection();
+
+            string query = @"Update workers
+                             set last_assigned_task=@LastAssignedTask
+                             WHERE worker_id=@WorkerId;";
+
+            SqlCommand cmd = new SqlCommand(query, conn);
+
+            cmd.Parameters.AddWithValue("@LastAssignedTask", lastAssignedTaskDate);
+
+
+            try
+            {
+                conn.Open();
+
+                rowsAffected = cmd.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+
+            }
+            finally { conn.Close(); }
+
+            return rowsAffected > 0;
+        }
     }
 }
