@@ -1,18 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
-using WHMsystem.Models;
+﻿using System.Windows;
 using WHMsystemBLL;
 
 namespace WHMUILayer
@@ -26,7 +12,7 @@ namespace WHMUILayer
         {
             InitializeComponent();
         }
-        private readonly UserService _userServ=new UserService();
+        private readonly UserService _userServ = new UserService();
         private bool CheckWhiteSpace()
         {
 
@@ -59,20 +45,18 @@ namespace WHMUILayer
         private void btnSignIn_Click(object sender, RoutedEventArgs e)
         {
             ResetVisibility();
-            if(CheckWhiteSpace())
+            if (CheckWhiteSpace())
             {
-                
-                if(_userServ.Login(txtUserName.Text,txtPassword.Password))
+
+                if (_userServ.Login(txtUserName.Text, txtPassword.Password))
                 {
-                    MainWindow main = new MainWindow();
-                    main.Show();
                     this.Close();
                 }
                 else
                 {
                     MessageBox.Show("Enter Again");
                 }
-                
+
             }
         }
     }
