@@ -33,6 +33,7 @@
   <ItemGroup>
     <Reference Include="System" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Transactions" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -54,8 +55,10 @@
     <Compile Include="StockTransactionService.cs" />
     <Compile Include="SupplierService.cs" />
     <Compile Include="SectionService.cs" />
+    <Compile Include="TaskService.cs" />
     <Compile Include="UserService.cs" />
     <Compile Include="UserSession.cs" />
+    <Compile Include="WorkerService.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\WHMsystem.Models\WHMsystem.Models.csproj">

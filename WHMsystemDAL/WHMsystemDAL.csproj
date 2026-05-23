@@ -56,7 +56,9 @@
     <Compile Include="StockTransactionRepository.cs" />
     <Compile Include="SupplierRepository.cs" />
     <Compile Include="SectionRepository.cs" />
+    <Compile Include="TaskRepository.cs" />
     <Compile Include="UserRepository.cs" />
+    <Compile Include="WorkerRepository.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\WHMsystem.Models\WHMsystem.Models.csproj">

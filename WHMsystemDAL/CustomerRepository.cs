@@ -45,7 +45,7 @@ namespace WHMsystemDAL
 
             SqlConnection conn = ConnectionFactory.GetConnection();
 
-            string query = @"INSERT INTO Customers(first_name,last_name,email,phone,address)
+            string query = @"INSERT INTO customers(first_name,last_name,email,phone,address)
                              Values(@FirstName,@LastName,@Email,@Phone,@Address);
                               Select SCOPE_IDENTITY();";
 
@@ -93,7 +93,7 @@ namespace WHMsystemDAL
 
             SqlConnection conn = ConnectionFactory.GetConnection();
 
-            string query = @"Delete from Customers 
+            string query = @"Delete from customers 
                                    WHERE customer_id=@CustomerId";
 
             SqlCommand cmd = new SqlCommand(query, conn);
@@ -123,7 +123,7 @@ namespace WHMsystemDAL
 
             SqlConnection conn = ConnectionFactory.GetConnection();
 
-            string query = @"Update Customer
+            string query = @"Update customers
                              set first_name=@FirstName,
                                  last_name=@LastName,
                                  email=@Email,
@@ -167,7 +167,7 @@ namespace WHMsystemDAL
 
             SqlConnection conn = ConnectionFactory.GetConnection();
 
-            string query = "select * from Customers";
+            string query = "select * from customers";
 
             SqlCommand cmd = new SqlCommand(query, conn);
 
