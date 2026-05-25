@@ -6,7 +6,9 @@ namespace WHMsystemBLL
 {
     public class SectionService
     {
-        private readonly SectionRepository _sectionsRepo = new SectionRepository();
+        private readonly SectionRepository _sectionsRepo;
+
+        public SectionService() { _sectionsRepo = new SectionRepository(); }
 
         // Get all sections
         public List<Section> GetAllSections()

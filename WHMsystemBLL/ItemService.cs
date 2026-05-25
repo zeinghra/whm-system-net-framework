@@ -7,7 +7,12 @@ namespace WHMsystemBLL
 {
     public class ItemService
     {
-        private readonly ItemRepository _itemsRepo = new ItemRepository();
+        private readonly ItemRepository _itemsRepo;
+
+        public ItemService()
+        {
+            _itemsRepo = new ItemRepository();
+        }
 
         public List<Item> GetAllItems()
         {

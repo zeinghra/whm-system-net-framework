@@ -7,13 +7,18 @@ namespace WHMsystemBLL
 {
     public class CategoryService
     {
-        private CategoryRepository _categoryRepo = new CategoryRepository();
+        private CategoryRepository _categoryRepo;
+
+        public CategoryService()
+        {
+            _categoryRepo = new CategoryRepository();
+        }
 
         public Category GetCategoryById(int id)
         {
             return _categoryRepo.GetCategoryById(id);
         }
-        
+
         public List<Category> GetCategories()
         {
             return _categoryRepo.GetAllCategories();

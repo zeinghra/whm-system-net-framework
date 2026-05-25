@@ -1,12 +1,14 @@
 ﻿using System.Collections.Generic;
-using WHMsystemDAL;
 using WHMsystem.Models;
+using WHMsystemDAL;
 
 namespace WHMsystemBLL
 {
     public class SupplierService
     {
-        private SupplierRepository _suppliersRepo = new SupplierRepository();
+        private SupplierRepository _suppliersRepo;
+
+        public SupplierService() { _suppliersRepo = new SupplierRepository(); }
 
         public Supplier GetSupplierById(int id)
         {

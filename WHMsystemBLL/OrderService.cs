@@ -9,13 +9,24 @@ namespace WHMsystemBLL
 {
     public class OrderService
     {
-        private readonly OrderRepository _orderRepository = new OrderRepository();
-        private readonly OrderItemRepository _orderItemRepository = new OrderItemRepository();
-        private readonly StockTransactionService _stockTransactionService = new StockTransactionService();
-        private readonly InventoryService _inventoryService = new InventoryService();
-        private readonly ActivityLogService _activityLogService = new ActivityLogService();
-        private readonly WorkerService _workerService = new WorkerService();
-        private readonly TaskService _taskService = new TaskService();
+        private readonly OrderRepository _orderRepository;
+        private readonly OrderItemRepository _orderItemRepository;
+        private readonly StockTransactionService _stockTransactionService;
+        private readonly InventoryService _inventoryService;
+        private readonly ActivityLogService _activityLogService;
+        private readonly WorkerService _workerService;
+        private readonly TaskService _taskService;
+
+        public OrderService(StockTransactionService stockTransactionService, InventoryService inventoryService, ActivityLogService activityLogService, WorkerService workerService, TaskService taskService)
+        {
+            _orderRepository = new OrderRepository();
+            _orderItemRepository = new OrderItemRepository();
+            _stockTransactionService = stockTransactionService;
+            _inventoryService = inventoryService;
+            _activityLogService = activityLogService;
+            _workerService = workerService;
+            _taskService = taskService;
+        }
 
         public List<Order> GetAllOrders()
         {

@@ -1,20 +1,21 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using WHMsystemDAL;
 using WHMsystem.Models;
-using System.Linq.Expressions;
-using System.Runtime.CompilerServices;
+using WHMsystemDAL;
 
 namespace WHMsystemBLL
 {
     public class DamagedItemService
     {
-        private readonly DamagedItemRepository _damageRepo=new DamagedItemRepository();
-        private readonly StockTransactionService _stockTransaction=new StockTransactionService();
-        private readonly ActivityLogService _activityLogService=new ActivityLogService();
+        private readonly DamagedItemRepository _damageRepo = new DamagedItemRepository();
+        private readonly StockTransactionService _stockTransactionService;
+        private readonly ActivityLogService _activityLogService;
+
+        public DamagedItemService(StockTransactionService stockTransactionService, ActivityLogService activityLogService)
+        {
+            _stockTransactionService = stockTransactionService;
+            _activityLogService = activityLogService;
+        }
 
 
         private bool _GenerateAddDamageLog(int damagedItemID)
@@ -42,7 +43,7 @@ namespace WHMsystemBLL
                 ReferenceType = StockTransaction.enReferenceType.Damage,
                 ReferenceId = damage.DamagedId,
             };
-            bool transactionAdded = _stockTransaction.AddNewTransaction(transaction,false);
+            bool transactionAdded = _stockTransactionService.AddNewTransaction(transaction, false);
 
             if (!transactionAdded)
             {
@@ -72,7 +73,7 @@ namespace WHMsystemBLL
             }
 
             return _GenerateAddDamageLog(damage.DamagedId);
-            
+
         }
 
         public bool DeleteDamageItem(int damageItemId)

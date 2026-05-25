@@ -6,7 +6,12 @@ namespace WHMsystemBLL
 {
     public class AlertService
     {
-        private readonly AlertRepository _alertRepo = new AlertRepository();
+        private readonly AlertRepository _alertRepo;
+
+        public AlertService()
+        {
+            AlertRepository _alertRepo = new AlertRepository();
+        }
 
         public List<Alert> GetAllAlerts()
         {

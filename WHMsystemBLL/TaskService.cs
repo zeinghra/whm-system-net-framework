@@ -7,7 +7,9 @@ namespace WHMsystemBLL
 {
     public class TaskService
     {
-        private readonly TaskRepository _tasksRepo = new TaskRepository();
+        private readonly TaskRepository _tasksRepo;
+
+        public TaskService() { _tasksRepo = new TaskRepository(); }
 
         public Models.Task GetTaskById(int taskId)
         {

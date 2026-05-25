@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Collections.Generic;
 using WHMsystem.Models;
 using WHMsystemDAL;
 
@@ -11,7 +7,13 @@ namespace WHMsystemBLL
 {
     public class ActivityLogService
     {
-        private ActivityLogRepository _logRepo = new ActivityLogRepository();
+        private ActivityLogRepository _logRepo;
+
+        public ActivityLogService()
+        {
+            _logRepo = new ActivityLogRepository();
+        }
+
         public bool AddNewLog(ActivityLog log)
         {
             return _logRepo.AddNewLog(log);

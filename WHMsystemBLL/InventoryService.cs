@@ -1,5 +1,4 @@
-﻿using System.CodeDom.Compiler;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using WHMsystem.Models;
 using WHMsystemDAL;
 
@@ -8,8 +7,14 @@ namespace WHMsystemBLL
     public class InventoryService
     {
         private readonly InventoryRepository _inventoryRepo = new InventoryRepository();
-        private readonly ActivityLogService _activityLogService= new ActivityLogService();
-        private bool _GenerateUpdateQuantityLog(int ItemId,int SectionId)
+        private readonly ActivityLogService _activityLogService;
+
+        public InventoryService(ActivityLogService activityLogService)
+        {
+            _activityLogService = activityLogService;
+        }
+
+        private bool _GenerateUpdateQuantityLog(int ItemId, int SectionId)
         {
             ActivityLog log = new ActivityLog()
             {
@@ -20,7 +25,7 @@ namespace WHMsystemBLL
             };
             return _activityLogService.AddNewLog(log);
         }
-        private bool _GenerateAddQuantityIfNotExistsLog(int ItemId,int SectionId)
+        private bool _GenerateAddQuantityIfNotExistsLog(int ItemId, int SectionId)
         {
             ActivityLog log = new ActivityLog()
             {
@@ -59,7 +64,7 @@ namespace WHMsystemBLL
         {
             return InventoryRepository.IsInventoryExists(itemId, sectionId);
         }
-        public bool UpdateQuantity(int ItemId, int SectionId, int Quantity,bool GenerateLogs=true)
+        public bool UpdateQuantity(int ItemId, int SectionId, int Quantity, bool GenerateLogs = true)
         {
             bool UpdatedQuantity = false;
             if (!IsInventoryExists(ItemId, SectionId))
@@ -80,12 +85,12 @@ namespace WHMsystemBLL
             {
                 if (InventoryRepository.UpdateQuantity(ItemId, SectionId, Quantity))
                 {
-                    if(GenerateLogs)
+                    if (GenerateLogs)
                     {
                         UpdatedQuantity = _GenerateUpdateQuantityLog(ItemId, SectionId);
                     }
-                    else UpdatedQuantity=true;
-                    
+                    else UpdatedQuantity = true;
+
                 }
             }
             return UpdatedQuantity;

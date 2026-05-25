@@ -8,7 +8,12 @@ namespace WHMsystemBLL
 {
     public class WorkerService
     {
-        private readonly WorkerRepository _workerRepo = new WorkerRepository();
+        private readonly WorkerRepository _workerRepo;
+
+        public WorkerService()
+        {
+            _workerRepo = new WorkerRepository();
+        }
 
         public Worker GetWorkerById(int workerId)
         {

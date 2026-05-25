@@ -2,13 +2,19 @@
 using System.Collections.Generic;
 using WHMsystem.Models;
 using WHMsystemDAL;
-using System.Windows;
 namespace WHMsystemBLL
 {
     public class UserService
     {
-        private readonly UserRepository _usersRepo = new UserRepository();
-        private readonly ActivityLogService _activityLogService = new ActivityLogService();
+        private readonly UserRepository _usersRepo;
+        private readonly ActivityLogService _activityLogService;
+
+        public UserService(ActivityLogService activityLogService)
+        {
+            _usersRepo = new UserRepository();
+            _activityLogService = activityLogService;
+        }
+
         private bool _GenerateLogInLog(int userId, string UserName)
         {
             ActivityLog log = new ActivityLog()
@@ -34,7 +40,7 @@ namespace WHMsystemBLL
 
         public bool Login(string username, string password)
         {
-            
+
             User user = _usersRepo.GetUserByUsername(username);
 
             if (user == null) return false; // user doesn't exist

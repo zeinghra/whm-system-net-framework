@@ -6,7 +6,9 @@ namespace WHMsystemBLL
 {
     public class RoleService
     {
-        private readonly RoleRepository _roleRepo = new RoleRepository();
+        private readonly RoleRepository _roleRepo;
+
+        public RoleService() { _roleRepo = new RoleRepository(); }
 
         public List<Role> GetAllRoles()
         {

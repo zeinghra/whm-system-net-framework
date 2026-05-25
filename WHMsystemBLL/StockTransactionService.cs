@@ -7,9 +7,16 @@ namespace WHMsystemBLL
 {
     public class StockTransactionService
     {
-        private readonly StockTransactionRepository _stockTransactionRepo = new StockTransactionRepository();
-        private readonly InventoryService _inventoryService = new InventoryService();
-        private readonly ActivityLogService _activityLogService = new ActivityLogService();
+        private readonly StockTransactionRepository _stockTransactionRepo;
+        private readonly InventoryService _inventoryService;
+        private readonly ActivityLogService _activityLogService;
+
+        public StockTransactionService(InventoryService inventoryService, ActivityLogService activityLogService)
+        {
+            _stockTransactionRepo = new StockTransactionRepository();
+            _inventoryService = inventoryService;
+            _activityLogService = activityLogService;
+        }
 
         private bool _CheckQuantity(int quantityInStock, int outQuantity)
         {
