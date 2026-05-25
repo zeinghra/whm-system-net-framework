@@ -10,7 +10,7 @@ namespace WHMsystemBLL
 
         public AlertService()
         {
-            AlertRepository _alertRepo = new AlertRepository();
+            _alertRepo = new AlertRepository();
         }
 
         public List<Alert> GetAllAlerts()

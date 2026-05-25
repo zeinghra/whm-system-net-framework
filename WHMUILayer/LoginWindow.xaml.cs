@@ -12,7 +12,6 @@ namespace WHMUILayer
         {
             InitializeComponent();
         }
-        private readonly UserService _userServ = new UserService();
         private bool CheckWhiteSpace()
         {
 
@@ -48,7 +47,7 @@ namespace WHMUILayer
             if (CheckWhiteSpace())
             {
 
-                if (_userServ.Login(txtUserName.Text, txtPassword.Password))
+                if (AppServices.UserService.Login(txtUserName.Text, txtPassword.Password))
                 {
                     this.Close();
                 }

@@ -8,7 +8,7 @@ namespace WHMsystemBLL
 {
     public class ActivityLogService
     {
-        private ActivityLogRepository _logRepo;
+        private readonly ActivityLogRepository _logRepo;
 
         public ActivityLogService()
         {
