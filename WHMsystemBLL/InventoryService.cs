@@ -78,7 +78,6 @@ namespace WHMsystemBLL
                     }
                     else
                         UpdatedQuantity = true;
-
                 }
             }
             else

@@ -6,7 +6,12 @@ namespace WHMsystemBLL
 {
     public class CustomerService
     {
-        private CustomerRepository _customersRepo = new CustomerRepository();
+        private CustomerRepository _customersRepo;
+
+        public CustomerService()
+        {
+            _customersRepo = new CustomerRepository();
+        }
 
         public Customer GetCustomerById(int id)
         {

@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
+using System.Transactions;
 using WHMsystem.Models;
 using WHMsystemDAL;
-
 
 namespace WHMsystemBLL
 {
@@ -17,7 +17,6 @@ namespace WHMsystemBLL
             _inventoryService = inventoryService;
             _activityLogService = activityLogService;
         }
-
         private bool _CheckQuantity(int quantityInStock, int outQuantity)
         {
             return quantityInStock >= outQuantity;
@@ -59,7 +58,6 @@ namespace WHMsystemBLL
             }
             return result;
         }
-
         private bool GenerateTransactionLog(int transactionId)
         {
             ActivityLog log = new ActivityLog()
@@ -71,7 +69,6 @@ namespace WHMsystemBLL
             };
             return _activityLogService.AddNewLog(log);
         }
-
         public List<StockTransaction> GetAllTransactions()
         {
             return _stockTransactionRepo.GetAllTransactions();
@@ -94,23 +91,24 @@ namespace WHMsystemBLL
         }
         public bool AddNewTransaction(StockTransaction transaction, bool GenerateLogsForUpdating = false)
         {
-            int quantityInStock = _inventoryService.GetItemQuantityInSection(transaction.ItemId, transaction.SectionId);
-
-            int newQuantity = 0;
-
-            if (_GetNewQuantityIfPossible(transaction.Type, quantityInStock, transaction.Quantity, ref newQuantity))
+            using (TransactionScope scope = new TransactionScope())
             {
-                if (_inventoryService.UpdateQuantity(transaction.ItemId, transaction.SectionId, newQuantity))
-                {
-                    if (_stockTransactionRepo.AddNewTransaction(transaction))
-                    {
-                        return GenerateTransactionLog(transaction.TransactionId);
-                    }
-                    else return false;
-                }
-                else return false;
+                int quantityInStock = _inventoryService.GetItemQuantityInSection(transaction.ItemId, transaction.SectionId);
+
+                int newQuantity = 0;
+
+                if (!_GetNewQuantityIfPossible(transaction.Type, quantityInStock, transaction.Quantity, ref newQuantity))
+                    return false;
+                if (!_inventoryService.UpdateQuantity(transaction.ItemId, transaction.SectionId, newQuantity))
+                    return false;
+                if (!_stockTransactionRepo.AddNewTransaction(transaction))
+                    return false;
+                if (!GenerateTransactionLog(transaction.TransactionId))
+                    return false;
+
+                scope.Complete();
+                return true;
             }
-            else return false;
         }
         public bool DeleteTransaction(int id)
         {

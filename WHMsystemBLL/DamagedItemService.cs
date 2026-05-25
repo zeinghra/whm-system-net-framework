@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Transactions;
 using WHMsystem.Models;
 using WHMsystemDAL;
 
@@ -16,7 +17,6 @@ namespace WHMsystemBLL
             _stockTransactionService = stockTransactionService;
             _activityLogService = activityLogService;
         }
-
 
         private bool _GenerateAddDamageLog(int damagedItemID)
         {
@@ -59,28 +59,29 @@ namespace WHMsystemBLL
 
         public bool AddDamageItem(DamagedItem damage)
         {
-            if (damage == null)
-                throw new ArgumentNullException(nameof(damage));
-
-            bool DamageAdded = _damageRepo.AddDamageItem(damage);
-
-            if (!DamageAdded) return false;
-
-            if (!_GenerateTransaction(damage))
+            using (TransactionScope scope = new TransactionScope())
             {
-                DeleteDamageItem(damage.DamagedId);
-                return false;
+                if (damage == null)
+                    throw new ArgumentNullException(nameof(damage));
+
+                bool DamageAdded = _damageRepo.AddDamageItem(damage);
+
+                if (!DamageAdded) return false;
+
+                if (!_GenerateTransaction(damage)) // fast fail
+                    return false;
+
+                if (!_GenerateAddDamageLog(damage.DamagedId)) // fast fail
+                    return false;
+                scope.Complete();
+                return true;
             }
-
-            return _GenerateAddDamageLog(damage.DamagedId);
-
         }
 
         public bool DeleteDamageItem(int damageItemId)
         {
             return _damageRepo.DeleteDamageItem(damageItemId);
         }
-
         public bool UpdateDamageItem(DamagedItem damage)
         {
             return _damageRepo.UpdateDamageItem(damage);
