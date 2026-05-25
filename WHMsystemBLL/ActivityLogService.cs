@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using WHMsystem.Models;
 using WHMsystemDAL;
 
@@ -16,6 +17,7 @@ namespace WHMsystemBLL
 
         public bool AddNewLog(ActivityLog log)
         {
+            log.TimeStamp = DateTime.Now;
             return _logRepo.AddNewLog(log);
         }
         public bool DeleteLog(int logId)
