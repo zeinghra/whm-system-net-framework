@@ -49,6 +49,13 @@ namespace WHMUILayer
 
                 if (AppServices.UserService.Login(txtUserName.Text, txtPassword.Password))
                 {
+
+                    MainDashboardWindow mainDashboardWindow = new MainDashboardWindow();
+
+                    mainDashboardWindow.Show();
+
+                    Application.Current.MainWindow = mainDashboardWindow;
+
                     this.Close();
                 }
                 else

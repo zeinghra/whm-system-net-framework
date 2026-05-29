@@ -59,6 +59,7 @@
     <Compile Include="Section.cs" />
     <Compile Include="Task.cs" />
     <Compile Include="User.cs" />
+    <Compile Include="ViewModels\ItemViewModel.cs" />
     <Compile Include="Worker.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

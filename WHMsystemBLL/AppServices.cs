@@ -5,7 +5,6 @@
         // independent service
         public static ActivityLogService ActivityLogService = new ActivityLogService();
         public static AlertService AlertService = new AlertService();
-        public static ItemService ItemService = new ItemService();
         public static WorkerService WorkerService = new WorkerService();
         public static CustomerService CustomerService = new CustomerService();
         public static SupplierService SupplierService = new SupplierService();
@@ -14,6 +13,7 @@
         public static RoleService RoleService = new RoleService();
         public static SectionService SectionService = new SectionService();
         // dependent services
+        public static ItemService ItemService = new ItemService(CategoryService, SupplierService);
         public static InventoryService InventoryService = new InventoryService(ActivityLogService);
         public static StockTransactionService StockTransactionService = new StockTransactionService(InventoryService, ActivityLogService);
         public static OrderService OrderService = new OrderService(StockTransactionService, InventoryService, ActivityLogService, WorkerService, TaskService);

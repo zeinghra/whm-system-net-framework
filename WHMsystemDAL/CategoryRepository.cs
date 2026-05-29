@@ -23,7 +23,7 @@ namespace WHMsystemDAL
                     return new Category
                     {
                         CategoryId = categoryId,
-                        CateoryName = (string)reader["category_name"]
+                        CategoryName = (string)reader["category_name"]
                     };
                 }
             }
@@ -56,7 +56,7 @@ namespace WHMsystemDAL
                     Categories.Add(new Category()
                     {
                         CategoryId = (int)reader["category_id"],
-                        CateoryName = (string)reader["category_name"],
+                        CategoryName = (string)reader["category_name"],
                     });
                 }
                 reader.Close();
@@ -83,7 +83,7 @@ namespace WHMsystemDAL
                              Select SCOPE_IDENTITY();";
 
             SqlCommand cmd = new SqlCommand(query, conn);
-            cmd.Parameters.AddWithValue("@CategoryName", category.CateoryName);
+            cmd.Parameters.AddWithValue("@CategoryName", category.CategoryName);
 
             try
             {
@@ -121,7 +121,7 @@ namespace WHMsystemDAL
 
             SqlCommand cmd = new SqlCommand(query, conn);
             cmd.Parameters.AddWithValue("@CategoryId", category.CategoryId);
-            cmd.Parameters.AddWithValue("@CategoryName", category.CateoryName);
+            cmd.Parameters.AddWithValue("@CategoryName", category.CategoryName);
 
             try
             {

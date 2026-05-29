@@ -1,0 +1,35 @@
+﻿using System.Windows;
+using System.Windows.Controls;
+using WHMsystemBLL;
+
+namespace WHMUILayer
+{
+    /// <summary>
+    /// Interaction logic for MainDashboardWindow.xaml
+    /// </summary>
+    public partial class MainDashboardWindow : Window
+    {
+        public MainDashboardWindow()
+        {
+            InitializeComponent();
+            _UpdateUsername();
+        }
+
+        private void _UpdateUsername()
+        {
+            txtUserName.Text = UserSession.Username;
+        }
+
+        private void NavMenu_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            switch (NavMenu.SelectedIndex)
+            {
+                //case 0: MainContent.Content = new InventoryView(); break;
+                case 1:
+                    MainContent.Content = new ItemsView();
+                    break;
+            }
+        }
+
+    }
+}
