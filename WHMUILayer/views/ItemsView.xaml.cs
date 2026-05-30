@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using MaterialDesignThemes.Wpf;
@@ -82,5 +84,38 @@ namespace WHMUILayer
                 MessageBox.Show("Failed To Delete Item");
 
         }
+
+        private System.Windows.Threading.DispatcherTimer _debounceTimer; // timer object to debounce search function
+
+        private void txbSearchItem_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            if (_debounceTimer == null)
+            {
+                _debounceTimer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(300) };
+                _debounceTimer.Tick += (s, args) =>
+                {
+                    _debounceTimer.Stop();
+                    PerformSearch(txbSearchItem.Text);
+                };
+            }
+
+            _debounceTimer.Stop();
+            _debounceTimer.Start();
+        }
+
+        private void PerformSearch(string query)
+        {
+
+            if (string.IsNullOrWhiteSpace(query))
+            {
+                ItemsDataGrid.ItemsSource = _Items;
+                return;
+            }
+
+            // Filter your existing list
+            var filteredList = _Items.Where(i => i.Name.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0).ToList();
+            ItemsDataGrid.ItemsSource = filteredList;
+        }
+
     }
 }

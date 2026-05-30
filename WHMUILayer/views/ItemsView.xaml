@@ -52,10 +52,12 @@
                     DockPanel.Dock="Top"
                     Orientation="Horizontal">
                     <TextBox
+                        x:Name="txbSearchItem"
                         Width="300"
                         Margin="0,0,16,0"
                         materialDesign:HintAssist.Hint="Search items..."
-                        Style="{StaticResource MaterialDesignOutlinedTextBox}" />
+                        Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                        TextChanged="txbSearchItem_TextChanged" />
 
                     <ComboBox
                         Width="200"
