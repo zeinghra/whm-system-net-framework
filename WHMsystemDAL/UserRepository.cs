@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Data.SqlClient;
 using WHMsystem.Models;
+using WHMsystem.Models.ViewModels;
 namespace WHMsystemDAL
 {
     public class UserRepository
@@ -25,7 +26,7 @@ namespace WHMsystemDAL
                 {
                     users.Add(new User()
                     {
-                        UserId = (int)reader["UserId"],
+                        UserId = (int)reader["user_id"],
                         Username = (string)reader["username"],
                         Password = (string)reader["password"],
                         FirstName = (string)reader["first_name"],
@@ -255,6 +256,42 @@ namespace WHMsystemDAL
                 connection.Close();
             }
             return null;
+        }
+
+        public List<UserViewModel> GetAllUsersWithRoleName()
+        {
+            List<UserViewModel> users = new List<UserViewModel>();
+            SqlConnection conn = ConnectionFactory.GetConnection();
+            string query = @"select users.*,roles.role_name
+                            from users inner join roles on
+                            users.role_id=roles.role_id
+                            where users.is_active=1;";
+            SqlCommand cmd = new SqlCommand(query, conn);
+
+            try
+            {
+                conn.Open();
+                SqlDataReader reader = cmd.ExecuteReader();
+                while(reader.Read())
+                {
+                    users.Add(new UserViewModel
+                    {
+
+                        UserId = (int)reader["user_id"],
+                        Username = (string)reader["username"],
+                        FirstName = (string)reader["first_name"],
+                        LastName = (string)reader["last_name"],
+                        Email = (string)reader["email"],
+                        CreatedAt = (DateTime)reader["created_at"],
+                        RoleName = (string)reader["role_name"]
+                    }
+                    );
+                }
+                reader.Close();
+            }
+            catch {}
+            finally { conn.Close(); }
+            return users;
         }
     }
 }

@@ -1,7 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using WHMsystem.Models;
+using WHMsystem.Models.ViewModels;
 using WHMsystemDAL;
+
+
 namespace WHMsystemBLL
 {
     public class UserService
@@ -91,6 +95,31 @@ namespace WHMsystemBLL
         public bool DeleteUser(int id)
         {
             return _usersRepo.DeleteUser(id);
+        }
+        public List<UserViewModel> GetAllUsersWithRoleName()
+        {
+            return _usersRepo.GetAllUsersWithRoleName();
+        }
+        public List<UserViewModel> GetAllUsersWithRoleNamee()
+        {
+            List<User> users = _usersRepo.GetAllUsers().Where(i => i.IsActive == true).ToList();
+            List<Role> roles = AppServices.RoleService.GetAllRoles();
+
+            return users.Select(u =>
+            {
+                var role = roles.FirstOrDefault(r => r.RoleId == u.RoleId);
+
+                return new UserViewModel
+                {
+                    UserId = u.UserId,
+                    Username = u.Username,
+                    FirstName = u.FirstName,
+                    RoleName = role.Name,
+                    LastName = u.LastName,
+                    Email = u.Email,
+                    CreatedAt = u.CreatedAt
+                };
+            }).ToList();
         }
     }
 }

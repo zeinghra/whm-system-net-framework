@@ -64,7 +64,7 @@ namespace WHMsystemBLL
         {
             return InventoryRepository.IsInventoryExists(itemId, sectionId);
         }
-        public bool UpdateQuantity(int ItemId, int SectionId, int Quantity, bool GenerateLogs = true)
+        public bool UpdateQuantity(int ItemId, int SectionId, int Quantity, bool GenerateLogs = false)
         {
             bool UpdatedQuantity = false;
             if (!IsInventoryExists(ItemId, SectionId))

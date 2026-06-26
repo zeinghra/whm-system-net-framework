@@ -70,7 +70,7 @@ namespace WHMsystemBLL
             return TotalValue;
         }
 
-        private bool _GenerateOrderLog(int OrderId, DateTime PlacedDate)
+        private bool _GenerateOrderDoneLog(int OrderId,DateTime OrderDoneDate)
         {
             ActivityLog activityLog = new ActivityLog()
             {
@@ -78,9 +78,60 @@ namespace WHMsystemBLL
                 Action = ActivityLog.enActivityAction.Add,
                 TableName = "Orders",
                 RecordId = OrderId,
-                TimeStamp = PlacedDate
+                TimeStamp = OrderDoneDate,
+                Details = $"Order with id {OrderId} is Done at {OrderDoneDate}"
             };
             return _activityLogService.AddNewLog(activityLog);
+        }
+        private bool _GenerateOrderPendingLog(int OrderId,DateTime StartPreparing)
+        {
+            ActivityLog activityLog = new ActivityLog()
+            {
+                UserId = UserSession.UserId,
+                Action = ActivityLog.enActivityAction.Add,
+                TableName = "Orders",
+                RecordId = OrderId,
+                TimeStamp = StartPreparing,
+                Details = $"Pending Order with id {OrderId} at {StartPreparing}"
+            };
+            return _activityLogService.AddNewLog(activityLog);
+        }
+        private bool _GenerateOrderPlacedLog(int OrderId, DateTime PlacedDate)
+        {
+            ActivityLog activityLog = new ActivityLog()
+            {
+                UserId = UserSession.UserId,
+                Action = ActivityLog.enActivityAction.Add,
+                TableName = "Orders",
+                RecordId = OrderId,
+                TimeStamp = PlacedDate,
+                Details = $"Placed Order with id {OrderId} at {PlacedDate}"
+            };
+            return _activityLogService.AddNewLog(activityLog);
+        }
+        private bool _GenerateOrderLog(int OrderId, DateTime PlacedDate, Order.enOrderStatus OrderStatus)
+        {
+            switch (OrderStatus)
+            {
+                case Order.enOrderStatus.Pending:
+                    return _GenerateOrderPlacedLog(OrderId, PlacedDate);
+                case Order.enOrderStatus.Preparing:
+                    return _GenerateOrderPendingLog(OrderId, PlacedDate);
+                case Order.enOrderStatus.Done:
+                    return _GenerateOrderDoneLog(OrderId, PlacedDate);
+                default:
+                    ActivityLog activityLog = new ActivityLog()
+                    {
+                        UserId = UserSession.UserId,
+                        Action = ActivityLog.enActivityAction.Add,
+                        TableName = "Orders",
+                        RecordId = OrderId,
+                        TimeStamp = PlacedDate,
+                        Details = $" Order with id {OrderId} Faild"
+                    };
+
+                    return _activityLogService.AddNewLog(activityLog);
+            }
         }
 
         public bool PlaceOrder(OrderDTO orderDTO)
@@ -106,7 +157,7 @@ namespace WHMsystemBLL
                 if (!_orderRepository.UpdateOrder(order))
                     return false;
 
-                if (!_GenerateOrderLog(order.OrderId, order.PlacedDate))
+                if (!_GenerateOrderLog(order.OrderId, order.PlacedDate,order.Status))
                     return false;
 
                 scope.Complete();
@@ -234,6 +285,9 @@ namespace WHMsystemBLL
                 order.Status = Order.enOrderStatus.Preparing;
                 if (!_orderRepository.UpdateOrder(order)) return false;
 
+                if(!_GenerateOrderLog(order.OrderId, DateTime.Now, order.Status))
+                    throw new Exception("Failed to generate order status log.");
+
                 scope.Complete();
                 return true;
             }
@@ -273,6 +327,8 @@ namespace WHMsystemBLL
                 order.FullFillmentDate = DateTime.Now;
                 if (!_orderRepository.UpdateOrder(order))
                     throw new InvalidOperationException($"Failed to mark order id {OrderId} as fulfilled.");
+                if(!_GenerateOrderLog(order.OrderId, order.FullFillmentDate.Value, order.Status))
+                    throw new Exception("Failed to generate order status log.");
 
                 scope.Complete(); // commit changes
                 return true;
