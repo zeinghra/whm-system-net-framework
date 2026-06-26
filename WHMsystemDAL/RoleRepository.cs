@@ -26,8 +26,8 @@ namespace WHMsystemDAL
                     roles.Add(new Role()
                     {
                         RoleId = (int)reader["role_id"],
-                        Name = (string)reader["name"],
-                        Permissions = (int)reader["permissions"]
+                        Name = (string)reader["role_name"],
+                        //Permissions = (int)reader["permissions"]
                     });
                 }
                 reader.Close();
@@ -57,8 +57,8 @@ namespace WHMsystemDAL
                     return new Role()
                     {
                         RoleId = RoleId,
-                        Name = (string)reader["name"],
-                        Permissions = (int)reader["permissions"]
+                        Name = (string)reader["role_name"],
+                        //Permissions = (int)reader["permissions"]
                     };
                 }
                 reader.Close();
@@ -72,13 +72,13 @@ namespace WHMsystemDAL
         }
         public bool UpdateRole(Role role)
         {
-            string query = "UDPATE roles set name = @Name, permissions= @Permissions WHERE role_id = @RoleId";
+            string query = "UDPATE roles set role_name = @Name WHERE role_id = @RoleId";
             SqlConnection connection = ConnectionFactory.GetConnection();
             SqlCommand cmd = new SqlCommand(query, connection);
 
             cmd.Parameters.AddWithValue("@RoleId", role.RoleId);
             cmd.Parameters.AddWithValue("@Name", role.Name);
-            cmd.Parameters.AddWithValue("@Permissions", role.Permissions);
+            //cmd.Parameters.AddWithValue("@Permissions", role.Permissions);
 
 
             try
@@ -117,12 +117,13 @@ namespace WHMsystemDAL
         }
         public bool AddNewRole(Role role)
         {
-            string query = "INSERT INTO roles (name, permissions) VALUES ( @Name, @Permissions ); SELECT SCOPE_IDENTITY()";
+            // string query = "INSERT INTO roles (name, permissions) VALUES ( @Name, @Permissions ); SELECT SCOPE_IDENTITY()";
+            string query = "INSERT INTO roles (role_name) VALUES ( @Name); SELECT SCOPE_IDENTITY()";
             SqlConnection connection = ConnectionFactory.GetConnection();
             SqlCommand cmd = new SqlCommand(query, connection);
 
             cmd.Parameters.AddWithValue("@Name", role.Name);
-            cmd.Parameters.AddWithValue("@Permissions", role.Permissions);
+            //cmd.Parameters.AddWithValue("@Permissions", role.Permissions);
 
 
             try

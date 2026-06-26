@@ -10,7 +10,10 @@
     d:DesignWidth="800"
     mc:Ignorable="d">
 
-    <materialDesign:DialogHost DialogTheme="Inherit" Identifier="AddItemDialog">
+    <materialDesign:DialogHost
+        DialogClosed="DialogClosing"
+        DialogTheme="Inherit"
+        Identifier="AddItemDialog">
         <Grid Background="White">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="200" />
@@ -60,9 +63,11 @@
                         TextChanged="txbSearchItem_TextChanged" />
 
                     <ComboBox
+                        x:Name="cmbFilterByCategory"
                         Width="200"
                         Margin="0,0,16,0"
                         materialDesign:HintAssist.Hint="Filter by Category"
+                        SelectionChanged="cmbFilterByCategory_SelectionChanged"
                         Style="{StaticResource MaterialDesignOutlinedComboBox}" />
 
                     <Button
@@ -81,6 +86,7 @@
                     x:Name="ItemsDataGrid"
                     AutoGenerateColumns="True"
                     CanUserAddRows="False"
+                    MaxColumnWidth="300"
                     Style="{StaticResource MaterialDesignDataGrid}" />
             </DockPanel>
         </Grid>

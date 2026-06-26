@@ -1,17 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 using MaterialDesignThemes.Wpf;
 using WHMsystem.Models;
 using WHMsystem.Models.ViewModels;
@@ -31,6 +20,7 @@ namespace WHMUILayer.views
             InitializeComponent();
             _isEditMode = false;
             txtTitle.Text = "Add New User";
+            _LoadDropDownData();
         }
         public AddUserDialog(User userToEdit)
         {
@@ -38,6 +28,7 @@ namespace WHMUILayer.views
             _isEditMode = true;
             _existingUser = userToEdit;
             txtTitle.Text = "Update User";
+            _LoadDropDownData();
             _FillFormFields();
         }
         private void _LoadDropDownData()
@@ -53,7 +44,7 @@ namespace WHMUILayer.views
             txtPassword.Password = _existingUser.Password;
             txtFirstName.Text = _existingUser.FirstName;
             txtLastName.Text = _existingUser.LastName;
-            txtEmail.Text= _existingUser.Email;
+            txtEmail.Text = _existingUser.Email;
             cmbRole.SelectedValue = _existingUser.RoleId;
             chkIsActive.IsChecked = _existingUser.IsActive;
         }
@@ -67,9 +58,9 @@ namespace WHMUILayer.views
         }
         private void btnSave_Click(object sender, RoutedEventArgs e)
         {
-            if(_IsThereEmptyBoxes())     
+            if (_IsThereEmptyBoxes())
             {
-                MessageBox.Show("You have to fill all boxes","Validation Error",MessageBoxButton.OK,MessageBoxImage.Warning);
+                MessageBox.Show("You have to fill all boxes", "Validation Error", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -82,10 +73,10 @@ namespace WHMUILayer.views
             resultUser.LastName = txtLastName.Text;
             resultUser.Email = txtEmail.Text;
             resultUser.CreatedAt = DateTime.Now;
-            resultUser.RoleId=Convert.ToInt32(cmbRole.SelectedValue);
+            resultUser.RoleId = Convert.ToInt32(cmbRole.SelectedValue);
             resultUser.IsActive = chkIsActive.IsChecked ?? false;
 
-            result.user= resultUser;
+            result.user = resultUser;
             result.IsEditMode = _isEditMode;
 
             DialogHost.Close("AddUserDialog", result);

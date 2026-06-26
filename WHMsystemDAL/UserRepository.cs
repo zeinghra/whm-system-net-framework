@@ -191,7 +191,7 @@ namespace WHMsystemDAL
            ,created_at
            ,role_id)
      VALUES
-           ( @Usernames
+           ( @Username
            , @Password
            , @FirstName
            , @LastName
@@ -272,7 +272,7 @@ namespace WHMsystemDAL
             {
                 conn.Open();
                 SqlDataReader reader = cmd.ExecuteReader();
-                while(reader.Read())
+                while (reader.Read())
                 {
                     users.Add(new UserViewModel
                     {
@@ -289,7 +289,7 @@ namespace WHMsystemDAL
                 }
                 reader.Close();
             }
-            catch {}
+            catch { }
             finally { conn.Close(); }
             return users;
         }

@@ -4,6 +4,6 @@
     {
         public int RoleId { get; set; }
         public string Name { get; set; }
-        public int Permissions { get; set; }
+        // public int Permissions { get; set; }
     }
 }

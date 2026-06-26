@@ -32,9 +32,12 @@ namespace WHMUILayer
                 case 1:
                     MainContent.Content = new ItemsView();
                     break;
+                case 2:
+                    MainContent.Content = new InventoriesView();
+                    break;
             }
         }
 
-        
+
     }
 }

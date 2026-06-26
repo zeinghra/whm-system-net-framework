@@ -1,20 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 using WHMsystem.Models;
 using WHMsystem.Models.ViewModels;
 using WHMsystemBLL;
-using static MaterialDesignThemes.Wpf.Theme.ToolBar;
 namespace WHMUILayer.views
 {
     /// <summary>
@@ -50,23 +41,7 @@ namespace WHMUILayer.views
 
         private void cmbFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (cmbFilter.SelectedValue == null) return;
-            if ((int)cmbFilter.SelectedValue == 0)
-            {
-                _LoadInventories();
-                return;
-            }
-            else
-            { 
-                _inventories = AppServices.InventoryService.GetAllItemsInSectionWithItemAndSectionNames((int)cmbFilter.SelectedValue);
-                InventoriesDataGrid.ItemsSource= _inventories;
-            }
-
-            if(!string.IsNullOrEmpty(txbSearchInventory.Text))
-            {
-                PerformSearch(txbSearchInventory.Text);
-            }
-
+            ApplyFilters();
         }
 
         private System.Windows.Threading.DispatcherTimer _debounceTimer; // timer object to debounce search function
@@ -75,39 +50,53 @@ namespace WHMUILayer.views
         {
             if (_debounceTimer == null)
             {
-                _debounceTimer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(3000)};
+                _debounceTimer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(1000) };
                 _debounceTimer.Tick += (s, args) =>
                 {
                     _debounceTimer.Stop();
-                    PerformSearch(txbSearchInventory.Text);
-                    MessageBox.Show("Search Done");
-
+                    ApplyFilters();
                 };
             }
 
             _debounceTimer.Stop();
             _debounceTimer.Start();
         }
-    
-    private void PerformSearch(string query)
+        private void ApplyFilters()
         {
+            // 1. Determine the source list based on selection
+            int selectedSectionId = (cmbFilter.SelectedValue != null) ? (int)cmbFilter.SelectedValue : 0;
 
-            if (string.IsNullOrWhiteSpace(query))
+            // Update local _inventories based on category selection
+            if (selectedSectionId == 0)
             {
-                InventoriesDataGrid.ItemsSource = _inventories;
-                return;
+                _inventories = AppServices.InventoryService.GetAllInventoriesWithItemAndSectionNames();
+            }
+            else
+            {
+                _inventories = AppServices.InventoryService.GetAllItemsInSectionWithItemAndSectionNames(selectedSectionId);
             }
 
-            // Filter your existing list
-            var filteredList = _inventories.Where(i => i.ItemName.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0).ToList();
-            InventoriesDataGrid.ItemsSource = _inventories;
+            // 2. Filter by search text
+            string query = txbSearchInventory.Text;
+            var filteredList = _inventories;
+
+            if (!string.IsNullOrWhiteSpace(query))
+            {
+                filteredList = _inventories
+                    .Where(i => i.ItemName != null && i.ItemName.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0)
+                    .ToList();
+            }
+
+            // 3. Update the Grid
+            InventoriesDataGrid.ItemsSource = null; // Force refresh
+            InventoriesDataGrid.ItemsSource = filteredList;
         }
-        
+
         private void Reset()
         {
             _LoadInventories();
             _LoadcmbFilterBySection();
-            txbSearchInventory.Text= string.Empty;
+            txbSearchInventory.Text = string.Empty;
         }
         private void btnRefresh_Click(object sender, RoutedEventArgs e)
         {
