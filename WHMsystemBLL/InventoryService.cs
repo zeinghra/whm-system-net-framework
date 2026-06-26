@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using WHMsystem.Models;
+using WHMsystem.Models.ViewModels;
 using WHMsystemDAL;
 
 namespace WHMsystemBLL
@@ -48,6 +49,7 @@ namespace WHMsystemBLL
         {
             return _inventoryRepo.GetAllItemsinSection(sectionId);
         }
+        
         public Inventory GetIteminSection(int itemId, int sectionId)
         {
             return _inventoryRepo.GetIteminSection(itemId, sectionId);
@@ -93,6 +95,14 @@ namespace WHMsystemBLL
                 }
             }
             return UpdatedQuantity;
+        }
+        public List<InventoryViewModel> GetAllInventoriesWithItemAndSectionNames()
+        {
+            return AppServices.InventoryService._inventoryRepo.GetAllInventoriesWithItemAndSectionNames();
+        }
+        public List<InventoryViewModel> GetAllItemsInSectionWithItemAndSectionNames(int sectionId)
+        {
+            return AppServices.InventoryService._inventoryRepo.GetAllItemsInSectionWithItemAndSectionNames(sectionId);
         }
     }
 }

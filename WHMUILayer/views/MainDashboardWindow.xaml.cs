@@ -1,6 +1,7 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
 using WHMsystemBLL;
+using WHMUILayer.views;
 
 namespace WHMUILayer
 {
@@ -25,11 +26,15 @@ namespace WHMUILayer
             switch (NavMenu.SelectedIndex)
             {
                 //case 0: MainContent.Content = new InventoryView(); break;
+                case 0:
+                    MainContent.Content = new UsersView();
+                    break;
                 case 1:
                     MainContent.Content = new ItemsView();
                     break;
             }
         }
 
+        
     }
 }

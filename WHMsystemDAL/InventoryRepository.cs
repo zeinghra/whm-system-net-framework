@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Data.SqlClient;
 using WHMsystem.Models;
+using WHMsystem.Models.ViewModels;
 
 namespace WHMsystemDAL
 {
@@ -139,6 +140,71 @@ namespace WHMsystemDAL
             return list;
         }
 
+        public List<InventoryViewModel> GetAllInventoriesWithItemAndSectionNames()
+        {
+            List<InventoryViewModel> inventories = new List<InventoryViewModel>();
+            SqlConnection conn = ConnectionFactory.GetConnection();
+            string query = @"select items.name as Item_name,sections.name as Section_name,inventory.quantity,inventory.last_updated 
+                           from inventory inner join items on inventory.item_id=items.item_id 
+                                       inner join sections on inventory.section_id=sections.section_id;";
+
+            SqlCommand cmd = new SqlCommand(query, conn);
+
+            try
+            {
+                conn.Open();
+                SqlDataReader reader = cmd.ExecuteReader();
+
+                while(reader.Read())
+                {
+                    inventories.Add(new InventoryViewModel()
+                    {
+                        ItemName = (string)reader["Item_name"],
+                        SectionName = (string)reader["Section_name"],
+                        Quantity = (int)reader["quantity"],
+                        LastUpdated = (reader["last_updated"] == DBNull.Value) ? DateTime.MinValue : (DateTime)reader["last_updated"]
+                    });
+                }
+            }
+            catch { }
+
+            finally { conn.Close(); }
+           
+            return inventories;
+        }
+        public List<InventoryViewModel> GetAllItemsInSectionWithItemAndSectionNames(int sectionId)
+        {
+            List<InventoryViewModel> inventories = new List<InventoryViewModel>();
+            SqlConnection conn = ConnectionFactory.GetConnection();
+            string query = @"select items.name as Item_name,sections.name as Section_name,inventory.quantity,inventory.last_updated 
+                           from inventory inner join items on inventory.item_id=items.item_id 
+                                       inner join sections on inventory.section_id=sections.section_id
+                           Where sections.section_id=@SectionId;";
+
+            SqlCommand cmd = new SqlCommand(query, conn);
+            cmd.Parameters.AddWithValue("@SectionId", sectionId);
+            try
+            {
+                conn.Open();
+                SqlDataReader reader = cmd.ExecuteReader();
+
+                while (reader.Read())
+                {
+                    inventories.Add(new InventoryViewModel()
+                    {
+                        ItemName = (string)reader["Item_name"],
+                        SectionName = (string)reader["Section_name"],
+                        Quantity = (int)reader["quantity"],
+                        LastUpdated = (reader["last_updated"] == DBNull.Value) ? DateTime.MinValue : (DateTime)reader["last_updated"]
+                    });
+                }
+            }
+            catch { }
+
+            finally { conn.Close(); }
+
+            return inventories;
+        }
         public Inventory GetIteminSection(int itemId,int sectionId)
         {
             
@@ -178,6 +244,7 @@ namespace WHMsystemDAL
             }
             return null;
         }
+        
 
         public static int GetItemQuantityInSection(int ItemId, int SectionId)
         {
