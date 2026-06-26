@@ -5,6 +5,7 @@ using System.Windows;
 using System.Windows.Controls;
 using MaterialDesignThemes.Wpf;
 using WHMsystem.Models;
+using WHMsystem.Models.ViewModels;
 using WHMsystemBLL;
 using WHMUILayer.views;
 
@@ -43,15 +44,34 @@ namespace WHMUILayer
             DialogHost.Show(dialog, "AddItemDialog");
         }
 
-        private void AddItem_DialogClosing(object sender, DialogClosedEventArgs eventArgs)
+        //private void AddItem_DialogClosing(object sender, DialogClosedEventArgs eventArgs)
+        //{
+        //    if (eventArgs.Parameter is Item result && result != null)
+        //    {
+        //        AppServices.ItemService.AddNewItem(result);
+        //        _LoadItems();
+        //    }
+        //}
+
+
+        //Right Dialog Closing
+        private void DialogClosing(object sender, DialogClosedEventArgs eventArgs)
         {
-            if (eventArgs.Parameter is Item result && result != null)
+            if(eventArgs.Parameter is ItemDialogResult result && result!=null)
             {
-                AppServices.ItemService.AddNewItem(result);
+                if(result.IsEditMode)
+                {
+                    AppServices.ItemService.UpdateItem(result.item);
+                }
+                else
+                {
+                    AppServices.ItemService.AddNewItem(result.item);
+                }
+
                 _LoadItems();
+
             }
         }
-
         private void btnUpdateItem_Click(object sender, System.Windows.RoutedEventArgs e)
         {
             ItemViewModel item = (ItemViewModel)ItemsDataGrid.SelectedItem;
@@ -61,14 +81,14 @@ namespace WHMUILayer
             DialogHost.Show(dialog, "AddItemDialog");
         }
 
-        private void UpdateItem_DialogClosing(object sender, DialogClosedEventArgs eventArgs)
-        {
-            if (eventArgs.Parameter is Item result && result != null)
-            {
-                AppServices.ItemService.UpdateItem(result);
-                _LoadItems();
-            }
-        }
+       // private void UpdateItem_DialogClosing(object sender, DialogClosedEventArgs eventArgs)
+       // {
+       //     if (eventArgs.Parameter is Item result && result != null)
+       //     {
+       //         AppServices.ItemService.UpdateItem(result);
+       //         _LoadItems();
+       //     }
+       // }
 
         private void btnDeleteItem_Click(object sender, System.Windows.RoutedEventArgs e)
         {
@@ -97,6 +117,8 @@ namespace WHMUILayer
                 {
                     _debounceTimer.Stop();
                     PerformSearch(txbSearchItem.Text);
+                    
+                    
                 };
             }
 

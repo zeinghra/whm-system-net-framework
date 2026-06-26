@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using MaterialDesignThemes.Wpf;
 using WHMsystem.Models;
+using WHMsystem.Models.ViewModels;
 using WHMsystemBLL;
 
 namespace WHMUILayer.views
@@ -75,8 +76,10 @@ namespace WHMUILayer.views
 
             int.TryParse(txtReorderLevel.Text, out int reorderLevel);
 
-            // 2. Build or Update the Item Object
-            Item resultItem = _isEditMode ? _existingItem : new Item();
+            ItemDialogResult result=new ItemDialogResult();//we pass this dto for knowing update or add
+
+            // 2. Build or Update the Item Object 
+            Item resultItem = _isEditMode ? _existingItem : new Item(); 
 
             resultItem.Name = txtName.Text;
             resultItem.Description = txtDescription.Text;
@@ -86,8 +89,11 @@ namespace WHMUILayer.views
             resultItem.SupplierId = Convert.ToInt32(cmbSupplier.SelectedValue);
             resultItem.IsActive = chkIsActive.IsChecked ?? false;
 
+            result.item= resultItem;
+            result.IsEditMode = _isEditMode;
+
             // 3. Close dialog and pass the completed item back out
-            DialogHost.Close("AddItemDialog", resultItem);
+            DialogHost.Close("AddItemDialog", result);
         }
 
         private void CancelButton_Click(object sender, RoutedEventArgs e)
