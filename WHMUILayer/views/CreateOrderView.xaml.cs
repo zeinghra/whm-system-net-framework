@@ -1,19 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 using MaterialDesignThemes.Wpf;
 using WHMsystem.Models;
+using WHMsystem.Models.ViewModels;
 using WHMsystemBLL;
 namespace WHMUILayer.views
 {
@@ -22,8 +14,8 @@ namespace WHMUILayer.views
     /// </summary>
     public partial class CreateOrderView : UserControl
     {
-        private List<ItemViewModel> _items = new List<ItemViewModel>();
-        private ItemViewModel _selectedItem;
+        private List<CartItemViewModel> _items;
+        private CartItemViewModel _selectedItem;
         public CreateOrderView()
         {
             InitializeComponent();
@@ -31,12 +23,12 @@ namespace WHMUILayer.views
         }
         private void LoadItems()
         {
-            _items = AppServices.ItemService.GetAllItemsWithCategoryNamesAndSuppliers();
+            _items = AppServices.ItemService.GetCartItems();
             ItemsDataGrid.ItemsSource = _items;
         }
         private void ItemsDataGrid_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-            _selectedItem = ItemsDataGrid.SelectedItem as ItemViewModel;
+            _selectedItem = (CartItemViewModel)ItemsDataGrid.SelectedItem;
 
             if (_selectedItem == null)
                 return;
@@ -54,13 +46,13 @@ namespace WHMUILayer.views
         }
         private List<CartItem> _cart = new List<CartItem>();
 
-        private void AddToCart(ItemViewModel item, int qty)
+        private void AddToCart(CartItemViewModel item, int qty)
         {
-            var fullItem = AppServices.ItemService.GetItemById(item.ItemId);
+            // var fullItem = AppServices.ItemService.GetItemById(item.ItemId);
 
             _cart.Add(new CartItem
             {
-                ItemId = fullItem.ItemId,
+                ItemId = item.ItemId,
                 Quantity = qty,
                 UnitPrice = 10
             });
@@ -82,7 +74,7 @@ namespace WHMUILayer.views
 
             var order = new OrderDTO
             {
-                CustomerId = 1, // تسكيج
+                CustomerId = 1000, // تسكيج
                 CartItems = _cart
             };
 
@@ -101,5 +93,11 @@ namespace WHMUILayer.views
                 MessageBox.Show("Failed to place order");
             }
         }
+
+        private void btnCloseDialog_Click(object sender, RoutedEventArgs e)
+        {
+            DialogHost.Close("RootDialog", null);
+        }
+
     }
 }

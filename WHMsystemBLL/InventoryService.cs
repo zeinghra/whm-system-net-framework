@@ -49,7 +49,7 @@ namespace WHMsystemBLL
         {
             return _inventoryRepo.GetAllItemsinSection(sectionId);
         }
-        
+
         public Inventory GetIteminSection(int itemId, int sectionId)
         {
             return _inventoryRepo.GetIteminSection(itemId, sectionId);
@@ -95,6 +95,18 @@ namespace WHMsystemBLL
                 }
             }
             return UpdatedQuantity;
+        }
+        public int GetTotalQuantityOfItemFromInventory(List<Inventory> inventories, int itemId)
+        {
+            int total = 0;
+
+            inventories.ForEach(i =>
+            {
+                if (i.ItemId == itemId)
+                    total += i.Quantity;
+            });
+
+            return total;
         }
         public List<InventoryViewModel> GetAllInventoriesWithItemAndSectionNames()
         {

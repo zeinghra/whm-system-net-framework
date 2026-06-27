@@ -35,6 +35,9 @@ namespace WHMUILayer
                 case 2:
                     MainContent.Content = new InventoriesView();
                     break;
+                case 3:
+                    MainContent.Content = new OrderView();
+                    break;
             }
         }
 

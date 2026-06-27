@@ -13,8 +13,8 @@
         public static RoleService RoleService = new RoleService();
         public static SectionService SectionService = new SectionService();
         // dependent services
-        public static ItemService ItemService = new ItemService(CategoryService, SupplierService);
         public static InventoryService InventoryService = new InventoryService(ActivityLogService);
+        public static ItemService ItemService = new ItemService(CategoryService, SupplierService, InventoryService);
         public static StockTransactionService StockTransactionService = new StockTransactionService(InventoryService, ActivityLogService);
         public static OrderService OrderService = new OrderService(StockTransactionService, InventoryService, ActivityLogService, WorkerService, TaskService);
         public static DamagedItemService DamagedItemService = new DamagedItemService(StockTransactionService, ActivityLogService);

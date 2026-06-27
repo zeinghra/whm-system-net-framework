@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using WHMsystem.Models;
+using WHMsystem.Models.ViewModels;
 using WHMsystemDAL;
 
 
@@ -11,12 +12,14 @@ namespace WHMsystemBLL
         private readonly ItemRepository _itemsRepo;
         private readonly CategoryService _categoryService;
         private readonly SupplierService _supplierService;
+        private readonly InventoryService _inventoryService; // for readonly purpouses
 
-        public ItemService(CategoryService categoryService, SupplierService supplierService)
+        public ItemService(CategoryService categoryService, SupplierService supplierService, InventoryService inventoryService)
         {
             _itemsRepo = new ItemRepository();
             _categoryService = categoryService;
             _supplierService = supplierService;
+            _inventoryService = inventoryService;
         }
 
         public List<Item> GetAllItems()
@@ -74,6 +77,30 @@ namespace WHMsystemBLL
                 };
             })
             .ToList();
+        }
+
+        public List<CartItemViewModel> GetCartItems()
+        {
+            List<Supplier> suppliers = _supplierService.GetAllSuppliers();
+            List<Item> items = _itemsRepo.GetAllItems().Where(i => i.IsActive == true).ToList();
+            List<Inventory> inventories = _inventoryService.GetAllItemsInAllSections();
+
+            return items.Select(i =>
+            {
+                Supplier supplier = suppliers.FirstOrDefault(s => s.SupplierId == i.SupplierId);
+                int quantityInStock = _inventoryService.GetTotalQuantityOfItemFromInventory(inventories, i.ItemId);
+
+                return new CartItemViewModel
+                {
+                    ItemId = i.ItemId,
+                    ItemName = i.Name,
+                    ItemDescription = i.Description,
+                    SupplierName = supplier.FullName,
+                    QuantityInStock = quantityInStock
+                };
+
+            }).ToList();
+
         }
     }
 }

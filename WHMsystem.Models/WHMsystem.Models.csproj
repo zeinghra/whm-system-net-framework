@@ -59,6 +59,7 @@
     <Compile Include="Section.cs" />
     <Compile Include="Task.cs" />
     <Compile Include="User.cs" />
+    <Compile Include="ViewModels\CartItemViewModel.cs" />
     <Compile Include="ViewModels\InventoryViewModel.cs" />
     <Compile Include="ViewModels\ItemDialogResult.cs" />
     <Compile Include="ViewModels\ItemViewModel.cs" />
