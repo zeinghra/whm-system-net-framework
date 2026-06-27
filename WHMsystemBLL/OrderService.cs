@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Transactions;
 using WHMsystem.Models;
+using WHMsystem.Models.ViewModels;
 using WHMsystemDAL;
 
 namespace WHMsystemBLL
@@ -36,6 +37,24 @@ namespace WHMsystemBLL
         public List<Order> GetAllOrdersByCustomer(int CustomerId)
         {
             return _orderRepository.GetAllOrdersByCustomerId(CustomerId);
+        }
+
+        public List<OrderItemViewModel> GetAllOrderItemWithItemAndSectionName(int orderId)
+        {
+            return _orderRepository.GetAllOrderItemWithItemAndSectionNames(orderId);
+        }
+
+        public List<OrderItem> GetOrderItemsByOrderId(int orderId)
+        {
+            return _orderItemRepository.GetAllOrderItemsByOrderId(orderId);
+        }
+        public OrderDetailsViewModel GetOrderDetailsById(int orderId)
+        {
+            return _orderRepository.GetOrderDetailsById(orderId);
+        }
+        public Order GetOrderById(int orderID)
+        {
+            return _orderRepository.GetOrderById(orderID);
         }
 
         private bool _AddOrderItemsForOrder(int orderId, List<CartItem> items)
