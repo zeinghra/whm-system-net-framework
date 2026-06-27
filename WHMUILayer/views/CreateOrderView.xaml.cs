@@ -121,11 +121,6 @@ namespace WHMUILayer.views
             DialogHost.Close("RootDialog", null);
         }
 
-        private void btnnn_Click(object sender, RoutedEventArgs e)
-        {
-            var dialog = new QuantityDialog();
-
-            DialogHost.Show(dialog, "OrderDialog", QuantityDialogClosing);
-        }
+       
     }
 }

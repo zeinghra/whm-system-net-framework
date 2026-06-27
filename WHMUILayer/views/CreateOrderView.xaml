@@ -35,7 +35,7 @@
                     IsReadOnly="True"
                     MouseDoubleClick="ItemsDataGrid_MouseDoubleClick"
                     Style="{StaticResource MaterialDesignDataGrid}" />
-                <Button x:Name="btnnn" DockPanel.Dock="Bottom" Click="btnnn_Click"/>
+               
             </DockPanel>
 
             <!--  RIGHT: CART  -->
