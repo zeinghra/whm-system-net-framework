@@ -35,7 +35,7 @@
                     IsReadOnly="True"
                     MouseDoubleClick="ItemsDataGrid_MouseDoubleClick"
                     Style="{StaticResource MaterialDesignDataGrid}" />
-
+                <Button x:Name="btnnn" DockPanel.Dock="Bottom" Click="btnnn_Click"/>
             </DockPanel>
 
             <!--  RIGHT: CART  -->
@@ -61,6 +61,7 @@
                             Foreground="Gray"
                             Kind="Close" />
                     </Button>
+                    
                 </StackPanel>
 
                 <!--  Cart DataGrid  -->
@@ -71,6 +72,7 @@
                     </Grid.ColumnDefinitions>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
 
@@ -83,10 +85,19 @@
                         AutoGenerateColumns="False"
                         CanUserAddRows="False" />
 
+                    <!-- Customer ComboBox-->
+                    <ComboBox
+                        x:Name="cmbCustomer"
+                        Grid.Row="1"
+                        Grid.ColumnSpan="2"
+                        Width="200"
+                        Margin="0,0,16,0"
+                        materialDesign:HintAssist.Hint="Filter by Status"
+                        Style="{StaticResource MaterialDesignOutlinedComboBox}" />
                     <!--  Place Order Button  -->
                     <Button
                         x:Name="btnPlaceOrder"
-                        Grid.Row="1"
+                        Grid.Row="2"
                         Grid.ColumnSpan="2"
                         Height="40"
                         Margin="0,10,0,0"

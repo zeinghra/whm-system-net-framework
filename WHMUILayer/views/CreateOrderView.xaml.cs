@@ -19,7 +19,16 @@ namespace WHMUILayer.views
         public CreateOrderView()
         {
             InitializeComponent();
+            LoadCustomers();
             LoadItems();
+        }
+        private void LoadCustomers()
+        {
+            var customers = AppServices.CustomerService.GetAllCustomers();
+            cmbCustomer.ItemsSource = customers;
+            cmbCustomer.SelectedValuePath = "CustomerId";
+            cmbCustomer.DisplayMemberPath = "FirstName";
+            
         }
         private void LoadItems()
         {
@@ -71,10 +80,15 @@ namespace WHMUILayer.views
                 MessageBox.Show("Cart is empty");
                 return;
             }
+            if(cmbCustomer.SelectedValue == null)
+            {
+                MessageBox.Show("Please select a customer");
+                return;
+            }
 
             var order = new OrderDTO
             {
-                CustomerId = 1000, // تسكيج
+                CustomerId = (int)cmbCustomer.SelectedValue, 
                 CartItems = _cart
             };
 
@@ -99,5 +113,11 @@ namespace WHMUILayer.views
             DialogHost.Close("RootDialog", null);
         }
 
+        private void btnnn_Click(object sender, RoutedEventArgs e)
+        {
+            var dialog = new QuantityDialog();
+
+            DialogHost.Show(dialog, "OrderDialog", QuantityDialogClosing);
+        }
     }
 }

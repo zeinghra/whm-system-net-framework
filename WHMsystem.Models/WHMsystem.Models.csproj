@@ -63,6 +63,8 @@
     <Compile Include="ViewModels\InventoryViewModel.cs" />
     <Compile Include="ViewModels\ItemDialogResult.cs" />
     <Compile Include="ViewModels\ItemViewModel.cs" />
+    <Compile Include="ViewModels\OrderDetailsViewModel.cs" />
+    <Compile Include="ViewModels\OrderItemViewModel.cs" />
     <Compile Include="ViewModels\UserDialogResult.cs" />
     <Compile Include="ViewModels\UserViewModel.cs" />
     <Compile Include="Worker.cs" />

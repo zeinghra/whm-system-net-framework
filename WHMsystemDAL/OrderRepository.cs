@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Data.SqlClient;
 using WHMsystem.Models;
+using WHMsystem.Models.ViewModels;
 namespace WHMsystemDAL
 {
     public class OrderRepository
@@ -75,6 +76,36 @@ namespace WHMsystemDAL
             {
                 connection.Close();
             }
+            return null;
+        }
+        public OrderDetailsViewModel GetOrderDetailsById(int orderId)
+        {
+            SqlConnection connection = ConnectionFactory.GetConnection();
+            string query = @"select orders.order_id,order.status,order.total_value,customers.first_name
+                            from orders inner join customers on
+                            orders.customer_id=customers.customer_id
+                            where order_id=@OrderId;";
+            SqlCommand cmd= new SqlCommand(query, connection);
+            cmd.Parameters.AddWithValue("OrderId",orderId);
+
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = cmd.ExecuteReader();
+                if (reader.Read())
+                {
+                    return new OrderDetailsViewModel()
+                    {
+                        OrderId = (int)reader["order_id"],
+                        CustomerName=(string)reader["name"],
+                        OrderStatus= (OrderDetailsViewModel.enOrderStatus)reader["status"],
+                        TotalPrice = reader["total_value"] == DBNull.Value ? null : (double?)reader["total_value"]
+                    };
+                }
+
+            }
+            catch {}
+            finally { connection.Close(); }
             return null;
         }
         public List<Order> GetAllOrders()
@@ -239,6 +270,48 @@ namespace WHMsystemDAL
                 connection.Close();
             }
             return false;
+        }
+        public List<OrderItemViewModel>GetAllOrderItemWithItemAndSectionNames(int orderId)
+        {
+            List<OrderItemViewModel> orderItems = new List<OrderItemViewModel>();
+
+            SqlConnection conn = ConnectionFactory.GetConnection();
+            string query= @"
+                SELECT 
+                    items.name as ItemName,
+                    sections.name as SectionName,
+                    order_items.price,
+                    order_items.quantity
+                FROM order_items 
+                INNER JOIN Items  ON order_items.Item_Id = items.item_id
+                LEFT JOIN Sections  ON order_items.section_id = sections.section_id
+                WHERE order_items.order_id = @OrderId";
+
+            SqlCommand cmd = new SqlCommand(query, conn);
+            cmd.Parameters.AddWithValue("@OrderId", orderId);
+
+            try
+            {
+                conn.Open();
+                SqlDataReader reader = cmd.ExecuteReader();
+                while (reader.Read())
+                {
+                    orderItems.Add(new OrderItemViewModel
+                    {
+                        ItemName = (string)reader["ItemName"],
+                        SectionName = reader["SectionName"] == DBNull.Value ? null : reader["SectionName"].ToString(),
+                        Price = (decimal)reader["Price"],
+                        Quantity = (int)reader["Quantity"]
+                    });
+                }
+            }
+            catch { }
+            finally
+            {
+                conn.Close();
+            }
+            return orderItems;
+
         }
 
     }
