@@ -1,10 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Configuration;
-using System.Data;
-using System.Linq;
-using System.Threading.Tasks;
-using System.Windows;
+﻿using System.Windows;
+using WHMsystemBLL;
 
 namespace WHMUILayer
 {
@@ -13,5 +8,14 @@ namespace WHMUILayer
     /// </summary>
     public partial class App : Application
     {
+        protected override void OnExit(ExitEventArgs e)
+        {
+            if (UserSession.IsLoggedIn)
+            {
+                AppServices.UserService.Logout();
+            }
+
+            base.OnExit(e);
+        }
     }
 }

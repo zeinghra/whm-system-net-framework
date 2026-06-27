@@ -72,6 +72,9 @@
     <Compile Include="views\CreateOrderView.xaml.cs">
       <DependentUpon>CreateOrderView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="views\ActivityLogsView.xaml.cs">
+      <DependentUpon>ActivityLogsView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="views\InventoriesView.xaml.cs">
       <DependentUpon>InventoriesView.xaml</DependentUpon>
     </Compile>
@@ -98,6 +101,10 @@
     <Page Include="views\CreateOrderView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="views\ActivityLogsView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="views\InventoriesView.xaml">
       <SubType>Designer</SubType>

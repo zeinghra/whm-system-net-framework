@@ -131,6 +131,17 @@
                         <TextBlock Margin="16,0,0,0" Text="Orders" />
                     </StackPanel>
                 </ListBoxItem>
+                <ListBoxItem Padding="10">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon
+                            Width="20"
+                            Height="20"
+                            materialDesign:ShadowAssist.Darken="True"
+                            Foreground="#006876"
+                            Kind="FileSign" />
+                        <TextBlock Margin="16,0,0,0" Text="Logs" />
+                    </StackPanel>
+                </ListBoxItem>
             </ListBox>
         </StackPanel>
 

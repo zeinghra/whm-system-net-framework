@@ -38,6 +38,9 @@ namespace WHMUILayer
                 case 3:
                     MainContent.Content = new OrderView();
                     break;
+                case 4:
+                    MainContent.Content = new ActivityLogsView();
+                    break;
             }
         }
 
