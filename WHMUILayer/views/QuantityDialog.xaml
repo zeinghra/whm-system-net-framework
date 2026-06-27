@@ -6,18 +6,34 @@
 
     <StackPanel Margin="20">
 
-        <TextBlock Text="Enter Quantity"
-                   FontSize="16"
-                   Margin="0,0,0,10"/>
+        <TextBlock
+            Margin="0,0,0,10"
+            FontSize="16"
+            Text="Enter Quantity" />
 
-        <TextBox x:Name="txtQuantity"
-                 Width="200"
-                 materialDesign:HintAssist.Hint="Quantity"/>
+        <TextBox
+            x:Name="txtQuantity"
+            Width="200"
+            Margin="0,10"
+            materialDesign:HintAssist.Hint="Quantity"
+            TextChanged="_RefreshTotal" />
+        <TextBox
+            x:Name="txtUnitPrice"
+            Width="200"
+            Margin="0,10"
+            materialDesign:HintAssist.Hint="Unit Price"
+            TextChanged="_RefreshTotal" />
+        <TextBlock
+            x:Name="txtTotal"
+            Width="200"
+            Margin="0,10"
+            Text="Total : 0.00" />
 
-        <Button Content="Add"
-                Margin="0,10,0,0"
-                IsDefault="True"
-                Click="Add_Click"/>
+        <Button
+            Margin="0,10,0,0"
+            Click="Add_Click"
+            Content="Add"
+            IsDefault="True" />
     </StackPanel>
 
 </UserControl>

@@ -16,6 +16,15 @@ namespace WHMUILayer.views
     {
         private List<CartItemViewModel> _items;
         private CartItemViewModel _selectedItem;
+
+        private List<CartItem> _cart = new List<CartItem>();
+
+        public struct stPriceAndQuantity
+        {
+            public double price;
+            public int quantity;
+        }
+
         public CreateOrderView()
         {
             InitializeComponent();
@@ -35,18 +44,17 @@ namespace WHMUILayer.views
 
             var dialog = new QuantityDialog();
 
-            DialogHost.Show(dialog, "OrderDialog", QuantityDialogClosing);
+            DialogHost.Show(dialog, "OrderDialog");
         }
         private void QuantityDialogClosing(object sender, DialogClosingEventArgs e)
         {
-            if (e.Parameter is int qty)
+            if (e.Parameter is stPriceAndQuantity st1)
             {
-                AddToCart(_selectedItem, qty);
+                AddToCart(_selectedItem, st1.quantity, st1.price);
             }
         }
-        private List<CartItem> _cart = new List<CartItem>();
 
-        private void AddToCart(CartItemViewModel item, int qty)
+        private void AddToCart(CartItemViewModel item, int qty, double unitprice)
         {
             // var fullItem = AppServices.ItemService.GetItemById(item.ItemId);
 
@@ -54,7 +62,7 @@ namespace WHMUILayer.views
             {
                 ItemId = item.ItemId,
                 Quantity = qty,
-                UnitPrice = 10
+                UnitPrice = unitprice
             });
 
             RefreshCart();

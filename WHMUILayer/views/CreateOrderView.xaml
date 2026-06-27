@@ -80,8 +80,9 @@
                         Grid.Row="0"
                         Grid.ColumnSpan="2"
                         Margin="0,10,0,10"
-                        AutoGenerateColumns="False"
-                        CanUserAddRows="False" />
+                        AutoGenerateColumns="True"
+                        CanUserAddRows="False"
+                        IsReadOnly="True" />
 
                     <!--  Place Order Button  -->
                     <Button
