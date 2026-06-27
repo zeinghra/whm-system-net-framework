@@ -206,7 +206,7 @@ namespace WHMsystemDAL
                         Phone = (string)reader["phone"],
                         Address = reader["address"] == DBNull.Value ? null : (string)reader["address"],
                         IsAvailable = (bool)reader["is_available"],
-                        LastAssignedTask = reader["address"] == DBNull.Value ? (DateTime?)null : (DateTime)reader["address"],
+                        LastAssignedTask = reader["last_assigned_task"] == DBNull.Value ? null : (DateTime?)reader["address"],
                     };
                     list.Add(worker);
                 }

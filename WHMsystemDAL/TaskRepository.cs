@@ -205,5 +205,45 @@ namespace WHMsystemDAL
             }
             return null;
         }
+        public List<WHMsystem.Models.Task> GetTasksByWorkerId(int worker)
+        {
+            List<WHMsystem.Models.Task> tasks = new List<WHMsystem.Models.Task>();
+
+            string query = "SELECT * FROM tasks where worker_id = @WorkerId";
+            SqlConnection connection = ConnectionFactory.GetConnection();
+            SqlCommand cmd = new SqlCommand(query, connection);
+
+            cmd.Parameters.AddWithValue("@WorkerId", worker);
+
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = cmd.ExecuteReader();
+
+                if (!reader.HasRows)
+                    return null;
+
+                while (reader.Read())
+                {
+                    tasks.Add(new WHMsystem.Models.Task
+                    {
+                        TaskId = (int)reader["task_id"],
+                        WorkerId = (int)reader["worker_id"],
+                        OrderId = (int)reader["order_id"],
+                        ItemId = (int)reader["item_id"],
+                        SectionId = (int)reader["section_id"],
+                        QuantityToPick = (int)reader["quantity_to_pick"],
+                        Status = (WHMsystem.Models.Task.enTaskStatus)reader["status"]
+                    });
+                }
+                return tasks;
+            }
+            catch { }
+            finally
+            {
+                connection.Close();
+            }
+            return null;
+        }
     }
 }

@@ -1,12 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using WHMsystem.Models;
 using System.Data.SqlClient;
-using Microsoft.SqlServer.Server;
-using System.Runtime.InteropServices;
+using WHMsystem.Models;
 
 namespace WHMsystemDAL
 {
@@ -18,7 +13,7 @@ namespace WHMsystemDAL
 
             SqlConnection conn = ConnectionFactory.GetConnection();
 
-            string query = "select * from activity_log;";
+            string query = "select * from activity_log order by log_id desc";
 
             SqlCommand cmd = new SqlCommand(query, conn);
 
@@ -67,31 +62,31 @@ namespace WHMsystemDAL
 
             string query = @"INSERT INTO activity_log (user_id, action, table_name, record_id, details,timestamp)
                              VALUES (@UserId, @Action, @TableName, @RecordId, @Details,@Timestamp);
-                             Select SCOPE_IDENTITY();" ;
+                             Select SCOPE_IDENTITY();";
 
             SqlConnection connection = ConnectionFactory.GetConnection();
             SqlCommand cmd = new SqlCommand(query, connection);
             cmd.Parameters.AddWithValue("@UserId", log.UserId);
             cmd.Parameters.AddWithValue("@Action", log.Action.ToString());
-            if (log.TableName == null) cmd.Parameters.AddWithValue("@TableName", DBNull.Value); 
+            if (log.TableName == null) cmd.Parameters.AddWithValue("@TableName", DBNull.Value);
             else cmd.Parameters.AddWithValue("@TableName", log.TableName);
 
-            if(log.RecordId==null)cmd.Parameters.AddWithValue("@RecordId", DBNull.Value);
+            if (log.RecordId == null) cmd.Parameters.AddWithValue("@RecordId", DBNull.Value);
             else cmd.Parameters.AddWithValue("@RecordId", log.RecordId);
 
-            if (log.Details == null) cmd.Parameters.AddWithValue("@Details", DBNull.Value); 
+            if (log.Details == null) cmd.Parameters.AddWithValue("@Details", DBNull.Value);
             else cmd.Parameters.AddWithValue("@Details", log.Details);
 
-            if(log.TimeStamp==null)log.TimeStamp = DateTime.Now;
+            if (log.TimeStamp == null) log.TimeStamp = DateTime.Now;
             if (log.TimeStamp == null) cmd.Parameters.AddWithValue("@Timestamp", DBNull.Value);
             else cmd.Parameters.AddWithValue("@Timestamp", log.TimeStamp);
-            
+
             try
             {
                 connection.Open();
                 object result = cmd.ExecuteScalar();
-                
-                if(result!=null&&int.TryParse(result.ToString(), out int insertedId))
+
+                if (result != null && int.TryParse(result.ToString(), out int insertedId))
                 {
                     log.LogId = insertedId;
                     IsAdded = true;
@@ -115,7 +110,7 @@ namespace WHMsystemDAL
             int rowsAffected = 0;
 
             SqlConnection conn = ConnectionFactory.GetConnection();
-            
+
             string query = "delete from activity_log where log_id = @LogId;";
 
             SqlCommand cmd = new SqlCommand(query, conn);
@@ -126,7 +121,7 @@ namespace WHMsystemDAL
                 conn.Open();
                 rowsAffected = cmd.ExecuteNonQuery();
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
 
             }

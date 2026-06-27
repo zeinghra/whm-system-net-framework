@@ -66,6 +66,12 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="views\AddWorkerDialog.xaml.cs">
+      <DependentUpon>AddWorkerDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="views\WorkerTasksDialog.xaml.cs">
+      <DependentUpon>WorkerTasksDialog.xaml</DependentUpon>
+    </Compile>
     <Compile Include="views\AddUserDialog.xaml.cs">
       <DependentUpon>AddUserDialog.xaml</DependentUpon>
     </Compile>
@@ -78,6 +84,9 @@
     <Compile Include="views\InventoriesView.xaml.cs">
       <DependentUpon>InventoriesView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="views\WorkersView.xaml.cs">
+      <DependentUpon>WorkersView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="views\OrderView.xaml.cs">
       <DependentUpon>OrderView.xaml</DependentUpon>
     </Compile>
@@ -87,6 +96,14 @@
     <Compile Include="views\UsersView.xaml.cs">
       <DependentUpon>UsersView.xaml</DependentUpon>
     </Compile>
+    <Page Include="views\AddWorkerDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="views\WorkerTasksDialog.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="views\AddItemDialog.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -106,6 +123,10 @@
     <Page Include="views\InventoriesView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="views\WorkersView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="views\ItemsView.xaml">
       <SubType>Designer</SubType>

@@ -41,6 +41,9 @@ namespace WHMUILayer
                 case 4:
                     MainContent.Content = new ActivityLogsView();
                     break;
+                case 5:
+                    MainContent.Content = new WorkersView();
+                    break;
             }
         }
 

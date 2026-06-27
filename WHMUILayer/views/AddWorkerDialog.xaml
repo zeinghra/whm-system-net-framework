@@ -1,0 +1,98 @@
+﻿<UserControl
+    x:Class="WHMUILayer.views.AddWorkerDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:WHMUILayer.views"
+    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Width="450"
+    mc:Ignorable="d">
+
+    <Grid Margin="24" Background="White">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock
+            x:Name="txtTitle"
+            Grid.Row="0"
+            Margin="0,0,0,16"
+            Style="{StaticResource MaterialDesignHeadline5TextBlock}"
+            Text="Worker Details" />
+
+        <StackPanel Grid.Row="1" Margin="0,0,0,16">
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <TextBox
+                    x:Name="txtFirstName"
+                    Grid.Column="0"
+                    Margin="0,0,8,16"
+                    materialDesign:HintAssist.Hint="First Name *"
+                    Style="{StaticResource MaterialDesignOutlinedTextBox}" />
+
+                <TextBox
+                    x:Name="txtLastName"
+                    Grid.Column="1"
+                    Margin="8,0,0,16"
+                    materialDesign:HintAssist.Hint="Last Name *"
+                    Style="{StaticResource MaterialDesignOutlinedTextBox}" />
+            </Grid>
+
+            <TextBox
+                x:Name="txtEmail"
+                Margin="0,0,0,16"
+                materialDesign:HintAssist.Hint="Email Address"
+                Style="{StaticResource MaterialDesignOutlinedTextBox}" />
+
+            <TextBox
+                x:Name="txtPhone"
+                Margin="0,0,0,16"
+                materialDesign:HintAssist.Hint="Phone Number"
+                Style="{StaticResource MaterialDesignOutlinedTextBox}" />
+
+            <TextBox
+                x:Name="txtAddress"
+                Height="80"
+                Margin="0,0,0,16"
+                materialDesign:HintAssist.Hint="Physical Address"
+                AcceptsReturn="True"
+                Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                TextWrapping="Wrap"
+                VerticalScrollBarVisibility="Auto" />
+
+            <CheckBox
+                x:Name="chkIsAvailable"
+                Margin="0,8,0,0"
+                Content="Worker is currently available for tasks"
+                IsChecked="True"
+                Style="{StaticResource MaterialDesignCheckBox}" />
+        </StackPanel>
+
+        <StackPanel
+            Grid.Row="2"
+            HorizontalAlignment="Right"
+            Orientation="Horizontal">
+
+            <Button
+                Margin="8"
+                Click="btnCancel_Click"
+                Content="CANCEL"
+                Style="{StaticResource MaterialDesignFlatButton}" />
+
+            <Button
+                x:Name="btnSave"
+                Margin="8"
+                Click="btnSave_Click"
+                Content="SAVE"
+                Style="{StaticResource MaterialDesignFlatButton}" />
+        </StackPanel>
+    </Grid>
+</UserControl>

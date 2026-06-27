@@ -35,6 +35,10 @@ namespace WHMsystemBLL
         {
             return _tasksRepo.GetTasksByOrderId(orderId);
         }
+        public List<Models.Task> GetTasksByWorkerId(int orderId)
+        {
+            return _tasksRepo.GetTasksByWorkerId(orderId);
+        }
         public List<Models.Task> GetAllPendingTasks()
         {
             return _tasksRepo.GetAllTasks().Where(t => t.Status == Models.Task.enTaskStatus.Pending).ToList();

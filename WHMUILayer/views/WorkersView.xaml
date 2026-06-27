@@ -1,0 +1,105 @@
+﻿<UserControl
+    x:Class="WHMUILayer.views.WorkersView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:WHMUILayer.views"
+    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    mc:Ignorable="d">
+
+    <materialDesign:DialogHost
+        DialogClosed="DialogClosing"
+        DialogTheme="Inherit"
+        Identifier="AddWorkerDialog">
+        <Grid Background="White">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Margin="20,10">
+                <TextBlock
+                    Margin="0,0,0,8"
+                    Style="{StaticResource MaterialDesignHeadline6TextBlock}"
+                    Text="Actions"
+                    TextAlignment="Center" />
+
+                <Button
+                    x:Name="btnAddWorker"
+                    Height="40"
+                    Margin="0,10"
+                    Click="btnAddWorker_Click"
+                    Content="Add New Worker"
+                    Style="{StaticResource MaterialDesignRaisedButton}" />
+                <Button
+                    x:Name="btnUpdateWorker"
+                    Margin="0,10"
+                    Click="btnUpdateWorker_Click"
+                    Content="Update Selected"
+                    Style="{StaticResource MaterialDesignOutlinedButton}" />
+
+                <Button
+                    x:Name="btnViewTasks"
+                    Margin="0,10"
+                    Click="btnViewTasks_Click"
+                    Content="View Worker Tasks"
+                    Style="{StaticResource MaterialDesignOutlinedButton}" />
+
+                <Button
+                    x:Name="btnDeleteWorker"
+                    Margin="0,10"
+                    Click="btnDeleteWorker_Click"
+                    Content="Delete Worker"
+                    Foreground="Red"
+                    Style="{StaticResource MaterialDesignOutlinedButton}" />
+            </StackPanel>
+
+            <DockPanel Grid.Column="1">
+                <StackPanel
+                    Margin="16,16,0,16"
+                    DockPanel.Dock="Top"
+                    Orientation="Horizontal">
+
+                    <TextBox
+                        x:Name="txbSearchWorker"
+                        Width="300"
+                        Margin="0,0,16,0"
+                        materialDesign:HintAssist.Hint="Search by Name or Email..."
+                        Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                        TextChanged="txbSearchWorker_TextChanged" />
+
+                    <ComboBox
+                        x:Name="cmbFilterByAvailability"
+                        Width="200"
+                        Margin="0,0,16,0"
+                        materialDesign:HintAssist.Hint="Filter by Availability"
+                        SelectionChanged="cmbFilterByAvailability_SelectionChanged"
+                        Style="{StaticResource MaterialDesignOutlinedComboBox}" />
+
+                    <Button
+                        x:Name="btnRefresh"
+                        Click="btnRefresh_Click"
+                        Style="{StaticResource MaterialDesignIconButton}">
+                        <materialDesign:PackIcon
+                            Width="28"
+                            Height="28"
+                            Foreground="DimGray"
+                            Kind="Refresh" />
+                    </Button>
+                </StackPanel>
+
+                <DataGrid
+                    x:Name="WorkersDataGrid"
+                    AutoGenerateColumns="True"
+                    CanUserAddRows="False"
+                    CanUserDeleteRows="False"
+                    IsReadOnly="True"
+                    MaxColumnWidth="300"
+                    Style="{StaticResource MaterialDesignDataGrid}" />
+            </DockPanel>
+        </Grid>
+    </materialDesign:DialogHost>
+</UserControl>
