@@ -47,8 +47,8 @@ namespace WHMUILayer.views
             if (OrdersDataGrid.SelectedItem is Order selectedOrder)
             {
                 // Pass the selected object to the constructor of the details view
-                //var dialog = new OrderDetailsView(selectedOrder);
-                //DialogHost.Show(dialog, "RootDialog");
+                var dialog = new OrderDetailsView(selectedOrder.OrderId);
+                DialogHost.Show(dialog, "RootDialog");
             }
             else
             {

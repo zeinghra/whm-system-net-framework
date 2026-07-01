@@ -127,6 +127,29 @@ namespace WHMsystemDAL
             }
             return false;
         }
+        public bool CompleteAllTasks()
+        {
+            string query = @"UPDATE tasks
+                             SET 
+                     status = @Status";
+            SqlConnection connection = ConnectionFactory.GetConnection();
+            SqlCommand cmd = new SqlCommand(query, connection);
+
+            cmd.Parameters.AddWithValue("@Status", WHMsystem.Models.Task.enTaskStatus.Done);
+
+            try
+            {
+                connection.Open();
+                int rowsAffected = cmd.ExecuteNonQuery();
+                return rowsAffected > 0;
+            }
+            catch { }
+            finally
+            {
+                connection.Close();
+            }
+            return false;
+        }
         public List<WHMsystem.Models.Task> GetAllTasks()
         {
             List<WHMsystem.Models.Task> tasks = new List<WHMsystem.Models.Task>();

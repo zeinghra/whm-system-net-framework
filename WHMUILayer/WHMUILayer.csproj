@@ -84,13 +84,11 @@
     <Compile Include="views\InventoriesView.xaml.cs">
       <DependentUpon>InventoriesView.xaml</DependentUpon>
     </Compile>
-<<<<<<< HEAD
     <Compile Include="views\WorkersView.xaml.cs">
       <DependentUpon>WorkersView.xaml</DependentUpon>
-=======
+      </Compile>
     <Compile Include="views\OrderDetailsView.xaml.cs">
       <DependentUpon>OrderDetailsView.xaml</DependentUpon>
->>>>>>> 0b492a603f7243f7b29a40cc84b4d9390db27a20
     </Compile>
     <Compile Include="views\OrderView.xaml.cs">
       <DependentUpon>OrderView.xaml</DependentUpon>

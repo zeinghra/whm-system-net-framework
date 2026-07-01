@@ -55,6 +55,13 @@
                     Content="Delete Worker"
                     Foreground="Red"
                     Style="{StaticResource MaterialDesignOutlinedButton}" />
+                <Button
+                    x:Name="btnCompleteAllTasks"
+                    Margin="0,10"
+                    Click="btnCompleteAllTasks_Click"
+                    Content="Complete Tasks"
+                    Foreground="Green"
+                    Style="{StaticResource MaterialDesignOutlinedButton}" />
             </StackPanel>
 
             <DockPanel Grid.Column="1">

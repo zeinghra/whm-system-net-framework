@@ -29,7 +29,7 @@ namespace WHMsystemDAL
                         Phone = (string)reader["phone"],
                         Address = reader["address"] == DBNull.Value ? null : (string)reader["address"],
                         IsAvailable = (bool)reader["is_available"],
-                        LastAssignedTask = reader["address"] == DBNull.Value ? (DateTime?)null : (DateTime)reader["address"],
+                        LastAssignedTask = reader["last_assigned_task"] == DBNull.Value ? (DateTime?)null : (DateTime)reader["last_assigned_task"],
                     };
                 }
             }
@@ -206,7 +206,7 @@ namespace WHMsystemDAL
                         Phone = (string)reader["phone"],
                         Address = reader["address"] == DBNull.Value ? null : (string)reader["address"],
                         IsAvailable = (bool)reader["is_available"],
-                        LastAssignedTask = reader["last_assigned_task"] == DBNull.Value ? null : (DateTime?)reader["address"],
+                        LastAssignedTask = reader["last_assigned_task"] == DBNull.Value ? null : (DateTime?)reader["last_assigned_task"],
                     };
                     list.Add(worker);
                 }
@@ -245,7 +245,7 @@ namespace WHMsystemDAL
                         Phone = (string)reader["phone"],
                         Address = reader["address"] == DBNull.Value ? null : (string)reader["address"],
                         IsAvailable = (bool)reader["is_available"],
-                        LastAssignedTask = reader["address"] == DBNull.Value ? (DateTime?)null : (DateTime)reader["address"],
+                        LastAssignedTask = reader["last_assigned_task"] == DBNull.Value ? (DateTime?)null : (DateTime)reader["last_assigned_task"],
                     };
                     list.Add(worker);
                 }
@@ -271,6 +271,7 @@ namespace WHMsystemDAL
             SqlCommand cmd = new SqlCommand(query, conn);
 
             cmd.Parameters.AddWithValue("@LastAssignedTask", lastAssignedTaskDate);
+            cmd.Parameters.AddWithValue("@WorkerId", workerId);
 
 
             try

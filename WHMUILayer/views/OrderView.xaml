@@ -75,6 +75,7 @@
                     x:Name="OrdersDataGrid"
                     AutoGenerateColumns="True"
                     CanUserAddRows="False"
+                    IsReadOnly="True"
                     MaxColumnWidth="300"
                     Style="{StaticResource MaterialDesignDataGrid}" />
             </DockPanel>

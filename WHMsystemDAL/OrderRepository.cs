@@ -47,7 +47,7 @@ namespace WHMsystemDAL
         }
         public Order GetOrderById(int OrderId)
         {
-            string query = "SELECT * FROM orders WEHRE order_id = @OrderId";
+            string query = "SELECT * FROM orders WHERE order_id = @OrderId";
             SqlConnection connection = ConnectionFactory.GetConnection();
             SqlCommand cmd = new SqlCommand(query, connection);
 
@@ -66,7 +66,7 @@ namespace WHMsystemDAL
                         UserId = (int)reader["user_id"],
                         PlacedDate = (DateTime)reader["placed_date"],
                         Status = (Order.enOrderStatus)reader["status"],
-                        TotalValue = reader["total_value"] == DBNull.Value ? null : (double?)reader["total_value"],
+                        TotalValue = reader["total_value"] == DBNull.Value ? null : (double?)Convert.ToDouble(reader["total_value"]),
                         FullFillmentDate = reader["fullfillment_date"] == DBNull.Value ? null : (DateTime?)reader["fullfillment_date"],
                     };
                 }
@@ -81,12 +81,12 @@ namespace WHMsystemDAL
         public OrderDetailsViewModel GetOrderDetailsById(int orderId)
         {
             SqlConnection connection = ConnectionFactory.GetConnection();
-            string query = @"select orders.order_id,order.status,order.total_value,customers.first_name
+            string query = @"select orders.order_id,orders.status,orders.total_value,customers.first_name + ' ' + customers.last_name as customer_name
                             from orders inner join customers on
                             orders.customer_id=customers.customer_id
                             where order_id=@OrderId;";
-            SqlCommand cmd= new SqlCommand(query, connection);
-            cmd.Parameters.AddWithValue("OrderId",orderId);
+            SqlCommand cmd = new SqlCommand(query, connection);
+            cmd.Parameters.AddWithValue("@OrderId", orderId);
 
             try
             {
@@ -97,14 +97,14 @@ namespace WHMsystemDAL
                     return new OrderDetailsViewModel()
                     {
                         OrderId = (int)reader["order_id"],
-                        CustomerName=(string)reader["name"],
-                        OrderStatus= (OrderDetailsViewModel.enOrderStatus)reader["status"],
-                        TotalPrice = reader["total_value"] == DBNull.Value ? null : (double?)reader["total_value"]
+                        CustomerName = (string)reader["customer_name"],
+                        OrderStatus = (OrderDetailsViewModel.enOrderStatus)reader["status"],
+                        TotalPrice = reader["total_value"] == DBNull.Value ? null : (double?)Convert.ToDouble(reader["total_value"])
                     };
                 }
 
             }
-            catch {}
+            catch { }
             finally { connection.Close(); }
             return null;
         }
@@ -132,7 +132,7 @@ namespace WHMsystemDAL
                         UserId = (int)reader["user_id"],
                         PlacedDate = (DateTime)reader["placed_date"],
                         Status = (Order.enOrderStatus)reader["status"],
-                        TotalValue = reader["total_value"] == DBNull.Value ? null : (double?)reader["total_value"],
+                        TotalValue = reader["total_value"] == DBNull.Value ? null : (double?)Convert.ToDouble(reader["total_value"]),
                         FullFillmentDate = reader["fullfillment_date"] == DBNull.Value ? null : (DateTime?)reader["fullfillment_date"],
                     });
                 }
@@ -172,7 +172,7 @@ namespace WHMsystemDAL
                         UserId = (int)reader["user_id"],
                         PlacedDate = (DateTime)reader["placed_date"],
                         Status = (Order.enOrderStatus)reader["status"],
-                        TotalValue = reader["total_value"] == DBNull.Value ? null : (double?)reader["total_value"],
+                        TotalValue = reader["total_value"] == DBNull.Value ? null : (double?)Convert.ToDouble(reader["total_value"]),
                         FullFillmentDate = reader["fullfillment_date"] == DBNull.Value ? null : (DateTime?)reader["fullfillment_date"],
                     });
                 }
@@ -271,12 +271,12 @@ namespace WHMsystemDAL
             }
             return false;
         }
-        public List<OrderItemViewModel>GetAllOrderItemWithItemAndSectionNames(int orderId)
+        public List<OrderItemViewModel> GetAllOrderItemWithItemAndSectionNames(int orderId)
         {
             List<OrderItemViewModel> orderItems = new List<OrderItemViewModel>();
 
             SqlConnection conn = ConnectionFactory.GetConnection();
-            string query= @"
+            string query = @"
                 SELECT 
                     items.name as ItemName,
                     sections.name as SectionName,

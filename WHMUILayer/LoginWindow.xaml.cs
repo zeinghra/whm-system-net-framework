@@ -60,7 +60,7 @@ namespace WHMUILayer
                 }
                 else
                 {
-                    MessageBox.Show("Enter Again");
+                    MessageBox.Show("Username or Password Incorrect!", "Login Failed", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
 
             }

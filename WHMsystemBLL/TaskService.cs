@@ -43,5 +43,9 @@ namespace WHMsystemBLL
         {
             return _tasksRepo.GetAllTasks().Where(t => t.Status == Models.Task.enTaskStatus.Pending).ToList();
         }
+        public bool CompleteAllTasks()
+        {
+            return _tasksRepo.CompleteAllTasks();
+        }
     }
 }

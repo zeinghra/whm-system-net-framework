@@ -183,5 +183,14 @@ namespace WHMUILayer.views
             WorkersDataGrid.ItemsSource = null;
             WorkersDataGrid.ItemsSource = filteredList.ToList();
         }
+
+        private void btnCompleteAllTasks_Click(object sender, RoutedEventArgs e)
+        {
+            if (AppServices.TaskService.CompleteAllTasks())
+                MessageBox.Show("All Tasks Set to Done");
+            else
+                MessageBox.Show("Failed");
+
+        }
     }
 }

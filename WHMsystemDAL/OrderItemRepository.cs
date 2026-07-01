@@ -40,12 +40,14 @@ namespace WHMsystemDAL
         }
         public bool UpdateOrderItem(OrderItem orderItem)
         {
-            string query = @"UPDATE order_items SET quantity = @Quantity, price = @UnitPrice WHERE order_item_id = @OrderItemId";
+            string query = @"UPDATE order_items SET quantity = @Quantity, price = @UnitPrice, section_id = @SectionId WHERE order_item_id = @OrderItemId";
             SqlConnection connection = ConnectionFactory.GetConnection();
             SqlCommand cmd = new SqlCommand(query, connection);
 
             cmd.Parameters.AddWithValue("@OrderItemId", orderItem.OrderItemId);
             cmd.Parameters.AddWithValue("@Quantity", orderItem.Quantity);
+            cmd.Parameters.AddWithValue("@UnitPrice", orderItem.UnitPrice);
+            cmd.Parameters.AddWithValue("@SectionId", orderItem.SectionId);
 
             try
             {
@@ -160,7 +162,7 @@ namespace WHMsystemDAL
                         ItemId = (int)reader["item_id"],
                         SectionId = reader["section_id"] == DBNull.Value ? null : (int?)reader["section_id"],
                         Quantity = (int)reader["quantity"],
-                        UnitPrice = (double)reader["price"]
+                        UnitPrice = (double)Convert.ToDouble(reader["price"])
                     });
                 }
                 return orderItems;
